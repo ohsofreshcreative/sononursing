@@ -32,6 +32,13 @@ class Values extends Block
 			->addTab('Treści', ['placement' => 'top'])
 			->addGroup('g_values', ['label' => ''])
 
+			->addImage('bg', [
+				'label' => 'Zdjęcie tła sekcji',
+				'instructions' => 'Opcjonalne — sekcja dostaje zdjęcie z nakładką, karty bez tła.',
+				'return_format' => 'array',
+				'preview_size' => 'thumbnail',
+			])
+			->addText('subtitle', ['label' => 'Nadtytuł'])
 			->addText('header', ['label' => 'Nagłówek'])
 			->addWysiwyg('text', [
 				'label' => 'Treść',
@@ -91,7 +98,7 @@ class Values extends Block
 				'ui_off_text' => 'Nie',
 			])
 			->addTrueFalse('wide', [
-				'label' => 'Szeroka kolumna',
+				'label' => 'Karty w rzędzie (nagłówek nad kartami)',
 				'ui' => 1,
 				'ui_on_text' => 'Tak',
 				'ui_off_text' => 'Nie',
@@ -139,7 +146,6 @@ class Values extends Block
 
 		$fields['sectionClass'] = SectionClasses::fromMap($fields, [
 			'flip' => 'order-flip',
-			'wide' => 'wide',
 			'nomt' => '!mt-0',
 			'gap' => 'wider-gap',
 			'nolist' => 'no-list',

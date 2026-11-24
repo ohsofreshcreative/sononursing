@@ -1,0 +1,1 @@
+import{r as e,t}from"./swiper-BdM3zUQW.js";document.querySelectorAll(`.b-forwho`).forEach(n=>{if(n.dataset.initialized)return;n.dataset.initialized=`true`;let r=n.querySelector(`.forwho-swiper`);r&&new e(r,{modules:[t],grabCursor:!0,slidesPerView:`auto`,spaceBetween:32,navigation:{prevEl:n.querySelector(`.__prev`),nextEl:n.querySelector(`.__next`)}})});

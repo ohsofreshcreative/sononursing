@@ -92,10 +92,10 @@ body {
 /*--- !ROOT ---*/
 
 :root {
-	--header: PolySans, sans-serif;
-	--txt: "Zalando Sans SemiExpanded", sans-serif;
-	--btns-font: "Zalando Sans SemiExpanded", sans-serif;
-	--headings-weight: 700;
+	--header: "Manrope", sans-serif;
+	--txt: "Manrope", sans-serif;
+	--btns-font: "Manrope", sans-serif;
+	--header-weight: 800;
 	--txt-weight: 500;
 	--btns-weight: 600;
 
@@ -680,15 +680,15 @@ h6,
 }
 
 .btn-secondary {
-	background-color: var(--color-secondary-accent);
-	border-color: var(--color-secondary-accent);
-	color: #fff;
+	background-color: var(--color-secondary);
+	border-color: var(--color-secondary);
+	color: var(--color-secondary-900)
 }
 
 .btn-secondary:hover {
-	background-color: var(--color-secondary-400);
-	border-color: var(--color-secondary-400);
-	color: #fff;
+	background-color: var(--color-secondary-hover);
+	border-color: var(--color-secondary-hover);
+	color: var(--color-secondary-900)
 }
 
 .btn-white {
@@ -698,8 +698,8 @@ h6,
 }
 
 .btn-white:hover {
-	background-color: var(--color-third-hover);
-	border-color: var(--color-third-hover);
+	background-color: var(--color-primary-hover);
+	border-color: var(--color-primary-hover);
 	color: #fff;
 }
 

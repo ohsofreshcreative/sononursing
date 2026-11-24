@@ -1,0 +1,17 @@
+/* charsi:block slug=team version=1 schema=1 sha=8738f2acc478b876 */
+
+.b-team {
+}
+
+/*--- Figma: karty #02382e, akcent #d8ff6e — brak tokenów, kandydaci do tokenów ---*/
+.b-team {
+	color: white;
+
+	.__group {
+		color: var(--color-accent, #d8ff6e);
+	}
+
+	.__card {
+		background: #02382e;
+	}
+}

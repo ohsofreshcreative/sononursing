@@ -1,2 +1,6 @@
 .b-numbers {
+	/*--- Figma: gradient #02382e → #00523b (brak tokenów, kandydaci do tokenów) ---*/
+	&.section-dark {
+		background: linear-gradient(90deg, #02382e, #00523b);
+	}
 }

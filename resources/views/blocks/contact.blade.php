@@ -2,6 +2,69 @@
 
 @if (!empty($block->preview))
 @include('blocks.previews.preview-contact')
+@elseif (!empty($g_contact['shortcode']))
+
+<section
+	data-gsap-anim="section"
+	@if(!empty($section_id)) id="{{ $section_id }}" @endif
+	@class([ 'b-contact b-contact--form relative -smt overflow-hidden' ,
+	$sectionClass=> filled($sectionClass),
+	$section_class => filled($section_class),
+	$background => filled($background) && $background !== 'none',
+	])>
+
+	@if (!empty($g_contact['image']['ID']))
+	{!! wp_get_attachment_image($g_contact['image']['ID'], 'full', false, ['class' => '__bg absolute inset-0 size-full object-cover', 'alt' => '']) !!}
+	@endif
+
+	<div class="__wrapper c-main relative z-10 grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-20">
+		<div class="__content max-w-md">
+			@if (!empty($g_contact['subheader']))
+			<p class="__subtitle m-title">{{ $g_contact['subheader'] }}</p>
+			@endif
+			@if (!empty($g_contact['header']))
+			<h2 data-gsap-element="header" class="m-header text-h4">{{ $g_contact['header'] }}</h2>
+			@endif
+			@if (!empty($g_contact['text']))
+			<div data-gsap-element="txt" class="__txt">{!! $g_contact['text'] !!}</div>
+			@endif
+
+			@if (!empty($departments))
+			<div class="__people m-btn flex flex-col gap-6">
+				@foreach ($departments as $person)
+				<div class="__person">
+					@if (!empty($g_contact['label']))
+					<p class="__subtitle m-title">{{ $g_contact['label'] }}</p>
+					@endif
+					@if (!empty($person['header']))
+					<p class="m-header text-h7">{{ $person['header'] }}</p>
+					@endif
+					<div class="flex flex-col gap-4">
+						@if (!empty($person['phone']))
+						<a class="flex items-center gap-4" href="tel:{{ str_replace(' ', '', $person['phone']) }}">
+							<svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>
+							{{ $person['phone'] }}
+						</a>
+						@endif
+						@if (!empty($person['mail']))
+						<a class="flex items-center gap-4" href="mailto:{{ $person['mail'] }}">
+							<svg class="size-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 6-10 7L2 6"/></svg>
+							{{ $person['mail'] }}
+						</a>
+						@endif
+					</div>
+				</div>
+				@endforeach
+			</div>
+			@endif
+		</div>
+
+		<div class="__form">
+			{!! do_shortcode($g_contact['shortcode']) !!}
+		</div>
+	</div>
+</section>
+
 @else
 
 <section

@@ -1,0 +1,23 @@
+/* charsi:block slug=intimate version=1 schema=1 sha=99d24f90ff9a5b3d */
+
+.b-intimate {
+}
+
+/*--- Akcent z Figmy (#d8ff6e) — kandydat do tokenu --color-accent ---*/
+.b-intimate {
+	color: white;
+
+	.__subtitle {
+		color: var(--color-accent, #d8ff6e);
+		font-weight: 700;
+	}
+
+	.__item {
+		border-color: var(--color-accent, #d8ff6e);
+	}
+}
+
+/*--- Sekcje z tłem ustawiają białe linki — przycisk biały potrzebuje ciemnego tekstu ---*/
+.b-intimate .__content .btn-white {
+	color: var(--color-main);
+}

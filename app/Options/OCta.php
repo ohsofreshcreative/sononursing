@@ -25,6 +25,7 @@ class Octa extends Options
 				'return_format' => 'array',
 				'preview_size'  => 'medium',
 			])
+			->addText('subheader', ['label' => 'Podtytuł'])
 			->addText('header', ['label' => 'Nagłówek'])
 			->addWysiwyg('txt', [
 				'label'        => 'Treść',

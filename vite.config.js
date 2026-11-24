@@ -28,7 +28,7 @@ export default defineConfig(({ command, mode }) => {
     },
 
     base: command === 'build'
-      ? '/wp-content/themes/alusteel/public/build/'
+      ? '/wp-content/themes/smsk/public/build/'
       : '/build/',
 
     plugins: [

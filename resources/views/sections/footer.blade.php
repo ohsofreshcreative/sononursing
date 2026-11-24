@@ -1,10 +1,10 @@
 <footer @class([
-	'footer bg-primary-bg overflow-hidden relative z-10',
-	'-smt' => !get_field('no_footer_margin') && !is_singular('post') && !is_category(),
+	'l-footer footer bg-primary-bg overflow-hidden relative z-10',
+	'-smt' => !get_field('no_footer_margin') && !is_singular('post') && !is_category() && !is_singular('product'),
 ])>
 
 	<div class="c-main __wrapper relative z-10">
-		<div class="__widgets grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-1 md:gap-6 footer-py *:border-l *:border-dashed *:border-primary-400 *:pl-6">
+		<div class="__widgets grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-1 md:gap-10 footer-py *:border-t *:border-dashed *:border-primary-400 *:pt-6">
 
 			<div class="flex flex-col gap-4 mb-10 md:mb-0">
 
@@ -50,14 +50,8 @@
 	</div>
 
 	<div class=" py-10 footer-bottom text-white border-t border-primary-light/20">
-		<div class="c-main flex flex-col items-center gap-10">
-			<div class="flex flex-col md:flex-row justify-between gap-6">
+		<div class="c-main flex justify-between gap-10">
 				<p class="">Copyright ©{{ date('Y') }} {{ get_bloginfo('name') }}. All Rights Reserved</p>
-				<p class="text-primary-light/20">|</p>
-				<div>
-					<a href="">Polityka prywatności</a> · <a href="">RODO</a> · <a href="">Deklaracja dostępności</a> · <a href="">BIP</a> · <a href="">Ustawienia cookies</a>
-				</div>
-			</div>
 			<p class="flex gap-2">Designed &amp; Developed by
 				<a target="_blank" rel="nofollow" href="https://www.ohsofresh.pl" title="OhSoFresh"><img class="oh" src="{{ get_template_directory_uri() }}/resources/images/ohsofresh.svg" alt="OhSoFresh"></a>
 			</p>

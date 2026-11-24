@@ -1514,9 +1514,14 @@
           "color": "rgb(var(--p-500))"
         },
         {
-          "name": "Primary (900)",
-          "slug": "primary-900",
-          "color": "rgb(var(--p-900))"
+          "name": "Primary (700)",
+          "slug": "primary-700",
+          "color": "rgb(var(--p-700))"
+        },
+        {
+          "name": "Primary (800)",
+          "slug": "primary-800",
+          "color": "rgb(var(--p-800))"
         },
         {
           "name": "Primary (Dark)",
@@ -1569,6 +1574,11 @@
           "color": "rgb(var(--s-600))"
         },
         {
+          "name": "Secondary (900)",
+          "slug": "secondary-900",
+          "color": "rgb(var(--s-900))"
+        },
+        {
           "name": "Secondary (Accent)",
           "slug": "secondary-accent",
           "color": "rgb(var(--s-accent))"
@@ -1582,11 +1592,6 @@
           "name": "Third (Hover)",
           "slug": "third-hover",
           "color": "rgb(var(--t-hover))"
-        },
-        {
-          "name": "Third (100)",
-          "slug": "third-100",
-          "color": "rgb(var(--t-100))"
         },
         {
           "name": "Third (600)",

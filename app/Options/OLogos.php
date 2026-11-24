@@ -25,8 +25,21 @@ class OLogos extends Options
                 'label'        => 'Logotypy',
                 'preview_size' => 'thumbnail',
                 'library'      => 'all',
-                'min'          => 1,
+                'min'          => 0,
             ])
+            ->addRepeater('r_logos', [
+                'label'        => 'Grupy logotypów',
+                'instructions' => 'Gdy grupy są uzupełnione, blok pokazuje je zamiast przewijanej galerii.',
+                'layout'       => 'block',
+                'button_label' => 'Dodaj grupę',
+            ])
+            ->addText('title', ['label' => 'Nazwa grupy'])
+            ->addGallery('gallery', [
+                'label'        => 'Logotypy',
+                'preview_size' => 'thumbnail',
+                'library'      => 'all',
+            ])
+            ->endRepeater()
             ->endGroup();
 
         return $logos;

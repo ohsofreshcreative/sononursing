@@ -285,7 +285,7 @@
 	--pv-ink: rgb(var(--p-900));
 	--pv-muted: #5b6b7b;
 	--pv-line: #dce8f4;
-	--pv-soft: var(--bg);
+	--pv-soft: var(--bg-light);
 
 	display: block;
 	position: static !important;

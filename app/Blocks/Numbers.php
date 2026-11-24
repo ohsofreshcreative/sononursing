@@ -41,6 +41,11 @@ class Numbers extends Block
 				'max' => 5,
 				'button_label' => 'Dodaj kafelek'
 			])
+			->addImage('icon', [
+				'label' => 'Ikonka',
+				'return_format' => 'array',
+				'preview_size' => 'thumbnail',
+			])
 			->addText('title', [
 				'label' => 'Nagłówek',
 			])

@@ -33,7 +33,7 @@
     "src": "editor.deps.json"
   },
   "resources/css/app.css": {
-    "file": "assets/app-sZ4HfrGk.css",
+    "file": "assets/app-FzitTzYi.css",
     "name": "app",
     "names": [
       "app.css"
@@ -44,12 +44,11 @@
       "assets/PolySans Bulky Wide-VzLwgn3K.ttf",
       "assets/btn-arrow-DSZ4x1kn.svg",
       "assets/bottom-arrow-BE5KB43S.svg",
-      "assets/pointer-5_58814e.svg",
-      "assets/cta-mask-DkOSFVpY.svg"
+      "assets/pointer-5_58814e.svg"
     ]
   },
   "resources/css/editor.css": {
-    "file": "assets/editor-q7gCkKK_.css",
+    "file": "assets/editor-Bu2346ic.css",
     "name": "editor",
     "names": [
       "editor.css"
@@ -60,8 +59,7 @@
       "assets/PolySans Bulky Wide-VzLwgn3K.ttf",
       "assets/btn-arrow-DSZ4x1kn.svg",
       "assets/bottom-arrow-BE5KB43S.svg",
-      "assets/pointer-5_58814e.svg",
-      "assets/cta-mask-DkOSFVpY.svg"
+      "assets/pointer-5_58814e.svg"
     ]
   },
   "resources/fonts/PolySans Bulky Wide.ttf": {
@@ -76,16 +74,12 @@
     "file": "assets/btn-arrow-DSZ4x1kn.svg",
     "src": "resources/images/btn-arrow.svg"
   },
-  "resources/images/cta-mask.svg": {
-    "file": "assets/cta-mask-DkOSFVpY.svg",
-    "src": "resources/images/cta-mask.svg"
-  },
   "resources/images/pointer.svg": {
     "file": "assets/pointer-5_58814e.svg",
     "src": "resources/images/pointer.svg"
   },
   "resources/js/app.js": {
-    "file": "assets/app-Co7tsQ0p.js",
+    "file": "assets/app-CSFFyt-y.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true,
@@ -95,7 +89,17 @@
       "resources/js/blocks/slider.js",
       "resources/js/blocks/values.js",
       "resources/js/blocks/proces.js",
-      "resources/js/blocks/overlap.js"
+      "resources/js/blocks/overlap.js",
+      "resources/js/blocks/forwho.js"
+    ]
+  },
+  "resources/js/blocks/forwho.js": {
+    "file": "assets/forwho-Bvg6fLIh.js",
+    "name": "forwho",
+    "src": "resources/js/blocks/forwho.js",
+    "isDynamicEntry": true,
+    "imports": [
+      "_swiper-BdM3zUQW.js"
     ]
   },
   "resources/js/blocks/overlap.js": {

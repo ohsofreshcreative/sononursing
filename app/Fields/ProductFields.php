@@ -1,0 +1,78 @@
+<?php
+
+namespace App\Fields;
+
+use Log1x\AcfComposer\Field;
+use StoutLogic\AcfBuilder\FieldsBuilder;
+
+class ProductFields extends Field
+{
+	public function fields(): array
+	{
+		$product = new FieldsBuilder('product_fields', [
+			'title'    => 'Strona wydarzenia',
+			'position' => 'normal',
+		]);
+
+		$product
+			->setLocation('post_type', '==', 'product')
+			->addTab('Nagłówek', ['placement' => 'top'])
+			->addGroup('g_product', ['label' => ''])
+				->addText('subtitle', [
+					'label'         => 'Nadtytuł',
+					'instructions'  => 'Linia nad nazwą wydarzenia, np. „FPA lokalnie”.',
+					'default_value' => 'FPA lokalnie',
+				])
+				->addImage('image', [
+					'label'         => 'Zdjęcie tła',
+					'instructions'  => 'Gdy puste, użyty zostanie obrazek wyróżniający produktu.',
+					'return_format' => 'array',
+					'preview_size'  => 'medium',
+				])
+				->addGallery('certificates', [
+					'label'        => 'Certyfikaty / logotypy w nagłówku',
+					'preview_size' => 'thumbnail',
+					'library'      => 'all',
+					'min'          => 0,
+				])
+				->addText('place_name', ['label' => 'Miejsce — nazwa'])
+				->addText('place_address', ['label' => 'Miejsce — adres'])
+				->addText('date', ['label' => 'Data'])
+				->addText('time', ['label' => 'Dzień i godziny', 'instructions' => 'np. Piątek, 9:00-16:30'])
+				->addText('includes_header', [
+					'label'         => 'Nagłówek listy',
+					'default_value' => 'Udział w wydarzeniu obejmuje:',
+				])
+				->addRepeater('r_includes', [
+					'label'        => 'Co obejmuje udział',
+					'layout'       => 'table',
+					'button_label' => 'Dodaj punkt',
+				])
+					->addText('text', ['label' => 'Punkt'])
+				->endRepeater()
+				->addFile('program', [
+					'label'         => 'Program wydarzenia (PDF)',
+					'return_format' => 'array',
+					'library'       => 'all',
+					'mime_types'    => 'pdf',
+				])
+			->endGroup()
+
+			->addTab('Partnerzy', ['placement' => 'top'])
+			->addMessage('Partnerzy', 'Logotypy wspólne dla wszystkich wydarzeń są w menu „Logotypy partnerów”. Tutaj dodajesz logotypy tylko dla tego wydarzenia. Jeśli nazwa grupy jest taka sama jak w opcjach globalnych (np. „Organizatorzy”), logotypy dopiszą się do tej grupy; inna nazwa tworzy nową grupę.')
+			->addRepeater('r_partners', [
+				'label'        => 'Dodatkowe grupy logotypów',
+				'layout'       => 'block',
+				'button_label' => 'Dodaj grupę',
+			])
+				->addText('title', ['label' => 'Nazwa grupy'])
+				->addGallery('gallery', [
+					'label'        => 'Logotypy',
+					'preview_size' => 'thumbnail',
+					'library'      => 'all',
+				])
+			->endRepeater();
+
+		return [$product];
+	}
+}

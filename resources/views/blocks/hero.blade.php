@@ -27,7 +27,7 @@
 	@endif
 
 	@if (!empty($g_hero['video']) || !empty($g_hero['image']))
-	<div class="absolute inset-0 z-1 pointer-events-none" style="background: linear-gradient(90deg, #001D51 5.84%, rgba(0, 29, 81, 0.20) 100.47%);"></div>
+	<div class="absolute inset-0 z-1 pointer-events-none" style="background: var(--gradient-overlay);"></div>
 	@endif
 
 	<div class=" __wrapper c-main relative z-10">
@@ -45,7 +45,7 @@
 				@if (!empty($g_hero['button1']))
 				<x-button
 					:href="$g_hero['button1']['url']"
-					variant="primary"
+					variant="secondary"
 					class=""
 					data-gsap-element="btn">
 					{{ $g_hero['button1']['title'] }}
@@ -55,7 +55,7 @@
 				@if (!empty($g_hero['button2']))
 				<x-button
 					:href="$g_hero['button2']['url']"
-					variant="outline"
+					variant="white"
 					class=""
 					data-gsap-element="btn">
 					{{ $g_hero['button2']['title'] }}

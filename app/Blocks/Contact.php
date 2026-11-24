@@ -62,6 +62,19 @@ class Contact extends Block
 				'label' => 'Przycisk',
 				'return_format' => 'array',
 			])
+			->addWysiwyg('text', [
+				'label' => 'Treść',
+				'tabs' => 'all',
+				'toolbar' => 'full',
+				'media_upload' => true,
+			])
+			->addText('label', [
+				'label' => 'Etykieta osoby kontaktowej',
+			])
+			->addText('shortcode', [
+				'label' => 'Kod formularza',
+				'instructions' => 'Gdy uzupełniony, blok pokazuje zdjęcie w tle, treść po lewej i formularz po prawej.',
+			])
 
 			->addRepeater('r_contact', [
 				'label' => 'Działy',

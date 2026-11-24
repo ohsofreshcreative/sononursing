@@ -21,6 +21,7 @@ document.addEventListener('DOMContentLoaded', () => {
   if (document.querySelector('.b-values')) import('./blocks/values');
   if (document.querySelector('.b-proces')) import('./blocks/proces');
   if (document.querySelector('.b-overlap')) import('./blocks/overlap');
+  if (document.querySelector('.b-forwho')) import('./blocks/forwho');
 });
 
 /*--- NOT USED ---*/

@@ -44,6 +44,10 @@ class Cta extends Block
 				'ui_on_text' => 'Tak',
 				'ui_off_text' => 'Nie',
 			])
+			->addText('subheader', [
+				'label' => 'Podtytuł',
+				'conditional_logic' => [[['field' => 'content', 'operator' => '==', 'value' => '1']]],
+			])
 			->addText('header', [
 				'label' => 'Nagłówek',
 				'conditional_logic' => [[['field' => 'content', 'operator' => '==', 'value' => '1']]],
@@ -111,6 +115,9 @@ class Cta extends Block
 		$g_octa = get_field('g_octa', 'option');
 
 		if ((bool) get_field('content')) {
+			if ($subheader = get_field('subheader')) {
+				$g_octa['subheader'] = $subheader;
+			}
 			if ($header = get_field('header')) {
 				$g_octa['header'] = $header;
 			}

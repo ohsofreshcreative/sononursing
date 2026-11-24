@@ -40,7 +40,7 @@
 					@if (!empty($g_content['button1']))
 					<x-button
 						:href="$g_content['button1']['url']"
-						variant="primary"
+						variant="secondary"
 						class=""
 						data-gsap-element="btn">
 						{{ $g_content['button1']['title'] }}
@@ -50,7 +50,7 @@
 					@if (!empty($g_content['button2']))
 					<x-button
 						:href="$g_content['button2']['url']"
-						variant="outline"
+						variant="white"
 						class=""
 						data-gsap-element="btn">
 						{{ $g_content['button2']['title'] }}

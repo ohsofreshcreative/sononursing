@@ -347,6 +347,28 @@ add_action('after_setup_theme', function () {
 	remove_action('woocommerce_after_main_content', 'woocommerce_output_content_wrapper_end', 10);
 });
 
+/**
+ * Nagłówek nad tabelą koszyka (odpowiednik "Podsumowanie koszyka" po prawej).
+ */
+add_action('woocommerce_before_cart_table', function () {
+	echo '<h5 class="cart-heading">' . esc_html__('Koszyk', 'sage') . '</h5>';
+});
+
+/**
+ * Checkout: nagłówek nad formularzem i "Podsumowanie" zamiast "Twoje zamówienie".
+ */
+add_action('woocommerce_checkout_before_customer_details', function () {
+	echo '<h4 class="checkout-heading">' . esc_html__('Zarejestruj się', 'sage') . '</h4>';
+});
+
+add_filter('gettext_woocommerce', function ($translation, $text) {
+	if ($text === 'Your order' && function_exists('is_checkout') && is_checkout()) {
+		return __('Podsumowanie', 'sage');
+	}
+
+	return $translation;
+}, 10, 2);
+
 
 
 

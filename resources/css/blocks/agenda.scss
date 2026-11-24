@@ -1,0 +1,24 @@
+/* charsi:block slug=agenda version=1 schema=1 sha=dac11fd4e6e152dd */
+
+.b-agenda {
+}
+
+/*--- Akcent z Figmy (#d8ff6e) — brak tokenu w motywie, kandydat do tokenu --color-accent ---*/
+.b-agenda {
+	color: white;
+
+	.__subtitle,
+	.__number {
+		color: var(--color-accent, #d8ff6e);
+		font-weight: 700;
+	}
+
+	.__item {
+		border-color: rgb(255 255 255 / 0.2);
+	}
+}
+
+/*--- Globalne li {color} w variables.scss jest poza warstwą Tailwinda i wygrywa z text-white ---*/
+.b-agenda .__item {
+	color: white;
+}

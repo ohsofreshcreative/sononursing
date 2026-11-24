@@ -1,3 +1,21 @@
 .b-banner {
+	/*--- Nakładka na zdjęcie i kolor kafli z Figmy (#02382e / #00523b) — kandydaci do tokenów ---*/
+	.__bg::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: var(--gradient-overlay);
+	}
 
+	.__tile {
+		background: #00523b;
+	}
+
+	.__tile .__header {
+		color: #bfe4dd;
+	}
+
+	.__tile a {
+		color: inherit;
+	}
 }

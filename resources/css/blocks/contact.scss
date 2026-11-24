@@ -1,2 +1,85 @@
-.b-contact {
+/*--- Wariant z formularzem (Zostań sponsorem). Kolory z Figmy: akcent #d8ff6e, przycisk #036f5c,
+      nakładka #02382e — brak tokenów, kandydaci do tokenów. ---*/
+.b-contact--form {
+	color: white;
+
+	&::before {
+		content: '';
+		position: absolute;
+		inset: 0;
+		z-index: 1;
+		background: var(--gradient-overlay-dark);
+	}
+
+	.__subtitle {
+		color: var(--color-accent, #d8ff6e);
+		font-weight: 700;
+	}
+
+	.wpcf7-form {
+		display: grid;
+		grid-template-columns: 1fr 1fr;
+		gap: 16px;
+	}
+
+	.wpcf7-form > :not(.__half) {
+		grid-column: 1 / -1;
+	}
+
+	.hidden-fields-container {
+		display: none;
+	}
+
+	.wpcf7-form-control-wrap {
+		display: block;
+	}
+
+	.wpcf7-text,
+	.wpcf7-email,
+	.wpcf7-tel,
+	.wpcf7-textarea {
+		width: 100%;
+		padding: 16px;
+		background: transparent;
+		color: white;
+		border: 1px solid rgb(255 255 255 / 0.6);
+		border-radius: 8px;
+	}
+
+	.wpcf7-textarea {
+		height: 150px;
+	}
+
+	::placeholder {
+		color: rgb(255 255 255 / 0.6);
+	}
+
+	.wpcf7-acceptance label {
+		display: flex;
+		align-items: center;
+		gap: 8px;
+	}
+
+	.wpcf7-acceptance input {
+		width: 24px;
+		height: 24px;
+	}
+
+	.wpcf7-form .wpcf7-submit {
+		justify-self: start;
+		padding: 20px 48px;
+		background: #036f5c;
+		color: white;
+		border: 0;
+		border-radius: 16px;
+		cursor: pointer;
+		opacity: 1;
+	}
+}
+
+/*--- CF7 blokuje przycisk do zaznaczenia zgody — wygląd jak w Figmie także w stanie disabled ---*/
+.b-contact--form .wpcf7 .wpcf7-submit:disabled {
+	background: #036f5c;
+	color: white;
+	opacity: 0.8;
 }

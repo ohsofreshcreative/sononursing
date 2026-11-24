@@ -10,9 +10,9 @@
 	</div>
 	<div class="acf-preview__content">
 		@include('partials.block-preview-intro', ['preview' => [
+			'eyebrow' => $g_octa['subheader'] ?? null,
 			'header' => $g_octa['header'] ?? null,
 			'html' => $g_octa['txt'] ?? null,
-			'subheader' => !empty($form) ? ($g_octa['title'] ?? null) : null,
 			'buttons' => [$g_octa['button1'] ?? null, $g_octa['button2'] ?? null],
 			'image' => $g_octa['image'] ?? null,
 			'flip' => $flip ?? false,

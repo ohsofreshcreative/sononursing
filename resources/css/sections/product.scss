@@ -1,0 +1,16 @@
+/*--- Strona wydarzenia (woocommerce/single-product.blade.php) ---*/
+
+.s-product-banner {
+	.__bg::after {
+		content: '';
+		position: absolute;
+		inset: 0;
+		background: linear-gradient(0deg, var(--bg) 0%, color-mix(in srgb, var(--bg) 70%, transparent) 100%);
+	}
+}
+
+.s-product-description {
+	.__entry p + p {
+		margin-top: 1rem;
+	}
+}

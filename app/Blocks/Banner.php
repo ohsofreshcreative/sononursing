@@ -31,6 +31,11 @@ class Banner extends Block
 			/*--- TAB #1 ---*/
 			->addTab('Treść', ['placement' => 'top'])
 			->addGroup('g_banner', ['label' => 'banner'])
+			->addImage('image', [
+				'label' => 'Zdjęcie tła (górna część sekcji)',
+				'return_format' => 'array',
+				'preview_size' => 'thumbnail',
+			])
 			->addText('title', ['label' => 'Tytuł'])
 			->addWysiwyg('text', [
 				'label' => 'Treść',
@@ -40,6 +45,21 @@ class Banner extends Block
 				'media_upload' => true,
 			])
 			->endGroup()
+
+			/*--- TAB #2 ---*/
+			->addTab('Kafelki', ['placement' => 'top'])
+			->addRepeater('r_banner', [
+				'label' => 'Kafelki kontaktowe',
+				'layout' => 'block',
+				'button_label' => 'Dodaj kafelek',
+			])
+			->addImage('icon', ['label' => 'Ikona', 'return_format' => 'array', 'preview_size' => 'thumbnail'])
+			->addText('header', ['label' => 'Nagłówek'])
+			->addText('name', ['label' => 'Osoba'])
+			->addWysiwyg('text', ['label' => 'Treść', 'tabs' => 'all', 'toolbar' => 'full', 'media_upload' => true])
+			->addText('phone', ['label' => 'Telefon'])
+			->addText('mail', ['label' => 'Adres e-mail'])
+			->endRepeater()
 
 			/*--- USTAWIENIA BLOKU ---*/
 
@@ -77,6 +97,7 @@ class Banner extends Block
 	{
 		$fields = [
 			'g_banner' => get_field('g_banner'),
+			'r_banner' => get_field('r_banner') ?: [],
 
 			'section_id' => get_field('section_id'),
 			'section_class' => get_field('section_class'),
