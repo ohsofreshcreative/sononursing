@@ -9,7 +9,7 @@ use App\Walkers\MobileDropdownWalker;
 	<div class="items-center justify-between hidden h-full py-4 px-12 mx-auto lg:flex border-b border-primary-light/20">
 		<a class="brand shrink-0" href="{{ home_url('/') }}">
 			@if ($logo)
-			<img src="{{ $logo['url'] }}" alt="{{ $logo['alt'] ?? 'Logo' }}" class="w-auto h-12!">
+			<img src="{{ $logo['url'] }}" alt="{{ $logo['alt'] ?? 'Logo' }}" class="w-auto h-16!">
 			@else
 			<span class="text-xl font-bold">{{ $siteName }}</span>
 			@endif
@@ -26,11 +26,13 @@ use App\Walkers\MobileDropdownWalker;
 				]) !!}
 			</nav>
 			@endif
+			@if (!empty($header_button['url']))
 			<div class="">
-				<a href="#" class="block w-full btn btn-secondary">
-					Kup bilet
+				<a href="{{ $header_button['url'] }}" @if(!empty($header_button['target'])) target="{{ $header_button['target'] }}" @endif class="block w-full btn btn-secondary">
+					{{ $header_button['title'] ?: 'Zarejestruj się' }}
 				</a>
 			</div>
+			@endif
 		</div>
 	</div>
 
@@ -97,11 +99,13 @@ use App\Walkers\MobileDropdownWalker;
 			</nav>
 			@endif
 
+			@if (!empty($header_button['url']))
 			<div class="mt-8">
-				<a href="#" class="block w-full btn btn-secondary">
-					Kup bilet
+				<a href="{{ $header_button['url'] }}" @if(!empty($header_button['target'])) target="{{ $header_button['target'] }}" @endif class="block w-full btn btn-secondary">
+					{{ $header_button['title'] ?: 'Zarejestruj się' }}
 				</a>
 			</div>
+			@endif
 
 		</div>
 

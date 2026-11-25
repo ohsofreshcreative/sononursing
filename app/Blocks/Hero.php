@@ -57,6 +57,25 @@ class Hero extends Block
 			])
 			->endGroup()
 
+			/*--- LOGOTYPY ---*/
+			->addTab('Logotypy', ['placement' => 'top'])
+			->addRepeater('r_hero', [
+				'label' => 'Logotypy pod przyciskami',
+				'instructions' => 'Gdy logo jest puste, w jego miejscu pokaże się puste pole.',
+				'layout' => 'table',
+				'max' => 4,
+				'button_label' => 'Dodaj logotyp',
+			])
+			->addImage('image', [
+				'label' => 'Logo',
+				'return_format' => 'array',
+				'preview_size' => 'thumbnail',
+			])
+			->addText('text', [
+				'label' => 'Podpis',
+			])
+			->endRepeater()
+
 			/*--- USTAWIENIA BLOKU ---*/
 
 			->addTab('Ustawienia bloku', ['placement' => 'top'])
@@ -111,6 +130,7 @@ class Hero extends Block
 	{
 		$fields = [
 			'g_hero' => get_field('g_hero'),
+			'r_hero' => get_field('r_hero') ?: [],
 
 			'section_id' => get_field('section_id'),
 			'section_class' => get_field('section_class'),

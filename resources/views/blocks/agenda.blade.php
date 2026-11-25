@@ -14,7 +14,7 @@
 	<div class="__wrapper c-main grid grid-cols-1 items-center gap-10 lg:grid-cols-2 lg:gap-20">
 		<div class="__media">
 			@if (!empty($g_agenda['image']['ID']))
-				{!! wp_get_attachment_image($g_agenda['image']['ID'], 'large', false, ['class' => '__img aspect-4/5 w-full object-cover']) !!}
+				{!! wp_get_attachment_image($g_agenda['image']['ID'], 'full', false, ['class' => '__img aspect-4/5 w-full object-cover']) !!}
 			@endif
 		</div>
 		<div class="__content">
@@ -36,7 +36,7 @@
 			@endif
 			@if (!empty($g_agenda['button']['url']))
 				<div class="inline-buttons m-btn">
-					<x-button :href="$g_agenda['button']['url']" :target="$g_agenda['button']['target'] ?: null" variant="primary">{{ $g_agenda['button']['title'] ?: $g_agenda['button']['url'] }}</x-button>
+					<x-button :href="$g_agenda['button']['url']" :target="$g_agenda['button']['target'] ?: null" variant="secondary">{{ $g_agenda['button']['title'] ?: $g_agenda['button']['url'] }}</x-button>
 				</div>
 			@endif
 		</div>

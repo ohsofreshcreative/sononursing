@@ -4,6 +4,7 @@
 
 namespace App\Blocks;
 
+use App\Support\EventRegistration;
 use App\Support\SectionBackgrounds;
 use App\Support\SectionClasses;
 use Log1x\AcfComposer\Block;
@@ -153,12 +154,19 @@ class Cases extends Block
 			'order' => 'ASC',
 		]);
 
-		return array_map(fn ($product) => [
-			'title' => $product->get_name(),
-			'date' => wp_strip_all_tags($product->get_short_description()),
-			'url' => $product->get_permalink(),
-			'open' => $product->is_purchasable() && $product->is_in_stock(),
-			'cart_url' => $product->add_to_cart_url(),
-		], $products);
+		return array_map(function ($product) {
+			$registration = EventRegistration::forProduct($product);
+			$program = get_field('g_product', $product->get_id())['program'] ?? null;
+
+			return [
+				'title' => $product->get_name(),
+				'date' => wp_strip_all_tags($product->get_short_description()),
+				'url' => $product->get_permalink(),
+				'program' => $program['url'] ?? '',
+				'open' => $registration['open'],
+				'status' => $registration['label'],
+				'cart_url' => $product->add_to_cart_url(),
+			];
+		}, $products);
 	}
 }

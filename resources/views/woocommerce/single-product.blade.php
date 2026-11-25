@@ -29,6 +29,8 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 				<div class="inline-buttons m-btn">
 					@if (!empty($event['open']))
 					<x-button :href="$event['cart_url']" variant="secondary" data-gsap-element="btn">Zarejestruj się</x-button>
+					@elseif (!empty($event['status']))
+					<p class="text-h6">{{ $event['status'] }}</p>
 					@endif
 					@if (!empty($g_product['program']['url']))
 					<x-button :href="$g_product['program']['url']" variant="white" target="_blank" rel="noopener" data-gsap-element="btn">Pobierz program</x-button>
@@ -39,7 +41,7 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 			@if (!empty($g_product['certificates']))
 			<div class="__certificates flex items-center gap-6">
 				@foreach ($g_product['certificates'] as $image)
-				{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'h-18 w-auto object-contain', 'alt' => $image['alt'] ?? '']) !!}
+				{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'h-18! w-auto object-contain', 'alt' => $image['alt'] ?? '']) !!}
 				@endforeach
 			</div>
 			@endif
@@ -77,9 +79,40 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 	</div>
 </section>
 
+<!--- product partners -->
+@if (!empty($g_logos['r_logos']))
+<section data-gsap-anim="section" class="s-product-partners relative bg-primary-800 text-white">
+	<div class="__wrapper c-main -spt -spb flex flex-col gap-12">
+		<h2 data-gsap-element="header" class="text-h4">{{ $g_logos['header'] ?: 'Partnerzy wydarzenia' }}</h2>
+
+		<div class="__groups flex flex-col gap-12">
+			@foreach ($g_logos['r_logos'] as $group)
+			<div class="__row flex flex-col gap-8">
+				@if (!empty($group['title']))
+				<div class="__top border-b border-secondary-100 py-6 pr-4 md:w-1/2">
+					<h3 class="text-h6 text-secondary-accent">{{ $group['title'] }}</h3>
+				</div>
+				@endif
+				@if (!empty($group['gallery']))
+				<div class="__logos grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
+					@foreach ($group['gallery'] as $image)
+					<div data-gsap-element="card" class="__logo flex h-38 items-center justify-center bg-white p-6">
+						{{-- size-full! — WooCommerce nadpisuje img { height: auto } poza warstwą Tailwinda --}}
+						{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'size-full! object-contain']) !!}
+					</div>
+					@endforeach
+				</div>
+				@endif
+			</div>
+			@endforeach
+		</div>
+	</div>
+</section>
+@endif
+
 <!--- product description -->
 <section data-gsap-anim="section" class="s-product-description relative text-white">
-	<div class="__wrapper c-main -spb grid grid-cols-1 items-start gap-14 lg:grid-cols-3">
+	<div class="__wrapper c-main -spt -spb grid grid-cols-1 items-start gap-14 lg:grid-cols-3">
 		<div class="__left flex flex-col gap-8 lg:col-span-2">
 			<div class="__txts">
 				<h2 data-gsap-element="header" class="text-h5 m-header">O wydarzeniu</h2>
@@ -149,8 +182,8 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 			<div class="__buttons flex flex-col gap-4">
 				@if (!empty($event['open']))
 				<x-button :href="$event['cart_url']" variant="secondary" class="w-full text-center" data-gsap-element="btn">Zarejestruj się</x-button>
-				@else
-				<p>Rejestracja zakończona</p>
+				@elseif (!empty($event['status']))
+				<p>{{ $event['status'] }}</p>
 				@endif
 				@if (!empty($g_product['program']['url']))
 				<x-button :href="$g_product['program']['url']" variant="white" class="w-full text-center" target="_blank" rel="noopener" data-gsap-element="btn">Pobierz program</x-button>
@@ -159,36 +192,6 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 		</aside>
 	</div>
 </section>
-
-<!--- product partners -->
-@if (!empty($g_logos['r_logos']))
-<section data-gsap-anim="section" class="s-product-partners relative bg-primary-800 text-white">
-	<div class="__wrapper c-main -spt -spb flex flex-col gap-12">
-		<h2 data-gsap-element="header" class="text-h4">{{ $g_logos['header'] ?: 'Partnerzy wydarzenia' }}</h2>
-
-		<div class="__groups flex flex-col gap-12">
-			@foreach ($g_logos['r_logos'] as $group)
-			<div class="__row flex flex-col gap-8">
-				@if (!empty($group['title']))
-				<div class="__top border-b border-secondary-100 py-6 pr-4 md:w-1/2">
-					<h3 class="text-h6 text-secondary-accent">{{ $group['title'] }}</h3>
-				</div>
-				@endif
-				@if (!empty($group['gallery']))
-				<div class="__logos grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
-					@foreach ($group['gallery'] as $image)
-					<div data-gsap-element="card" class="__logo flex h-38 items-center justify-center bg-white p-6">
-						{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'h-11 w-auto object-contain']) !!}
-					</div>
-					@endforeach
-				</div>
-				@endif
-			</div>
-			@endforeach
-		</div>
-	</div>
-</section>
-@endif
 
 @endwhile
 @endsection

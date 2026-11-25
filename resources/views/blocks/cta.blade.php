@@ -20,7 +20,7 @@
 	@endif
 
 	<div class="__wrapper c-main relative z-10 -spt -spb">
-		<div class="__inside grid grid-cols-1 md:grid-cols-2 items-center gap-6">
+		<div @class(['__inside grid grid-cols-1 items-center gap-6', 'md:grid-cols-2' => $form])>
 			<div class="__content flex flex-col text-white">
 				@if (!empty($g_octa['subheader']))
 				<p data-gsap-element="header" class="__subtitle m-title">{{ $g_octa['subheader'] }}</p>

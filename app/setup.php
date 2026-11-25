@@ -369,6 +369,25 @@ add_filter('gettext_woocommerce', function ($translation, $text) {
 	return $translation;
 }, 10, 2);
 
+/**
+ * Widżet „Produkty” (np. „Najbliższe terminy” w stopce) — ta sama kolejność co kalendarz,
+ * czyli ręczna kolejność z Produkty → Sortowanie.
+ */
+add_filter('woocommerce_products_widget_query_args', function ($args) {
+	unset($args['meta_key']);
+	$args['orderby'] = 'menu_order title';
+	$args['order'] = 'ASC';
+
+	return $args;
+});
+
+/**
+ * „Zarejestruj się” prowadzi od razu do formularza zamówienia, z pominięciem koszyka.
+ */
+add_filter('woocommerce_add_to_cart_redirect', function () {
+	return wc_get_checkout_url();
+});
+
 
 
 

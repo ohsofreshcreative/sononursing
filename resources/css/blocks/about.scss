@@ -17,3 +17,13 @@
 .b-about .__text p {
 	break-inside: avoid;
 }
+
+/*--- Linki i tekst wklejony z kolorem inline w WYSIWYG — na ciemnym tle muszą zostać białe ---*/
+.b-about .__text a,
+.b-about .__text [style*='color'] {
+	color: inherit !important;
+}
+
+.b-about .__text a {
+	text-decoration: underline !important;
+}

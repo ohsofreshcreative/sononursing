@@ -62,6 +62,23 @@
 				</x-button>
 				@endif
 			</div>
+
+			@if (!empty($r_hero))
+			<div class="__logos m-btn grid grid-cols-1 gap-6 md:grid-cols-3">
+				@foreach ($r_hero as $item)
+				<div data-gsap-element="card" class="__logo flex items-center gap-4 text-white">
+					@if (!empty($item['image']['ID']))
+					{!! wp_get_attachment_image($item['image']['ID'], 'medium', false, ['class' => 'h-16 w-auto shrink-0 object-contain', 'alt' => $item['image']['alt'] ?? '']) !!}
+					@else
+					<span class="size-16 shrink-0 border border-dashed border-white/50" aria-hidden="true"></span>
+					@endif
+					@if (!empty($item['text']))
+					<p>{{ $item['text'] }}</p>
+					@endif
+				</div>
+				@endforeach
+			</div>
+			@endif
 		</div>
 	</div>
 

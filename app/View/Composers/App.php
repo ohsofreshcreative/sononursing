@@ -24,6 +24,7 @@ class App extends Composer
 			'siteName' => $this->siteName(),
 			'logo' => get_field('logo', 'option'),
 			'logo_footer' => get_field('logo_footer', 'option'),
+			'header_button' => get_field('header_button', 'option'),
 			'footer_contact' => get_field('footer_contact', 'option'),
 		];
 	}

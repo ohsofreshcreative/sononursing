@@ -2,6 +2,7 @@
 
 namespace App\Fields;
 
+use App\Support\EventRegistration;
 use Log1x\AcfComposer\Field;
 use StoutLogic\AcfBuilder\FieldsBuilder;
 
@@ -16,6 +17,15 @@ class ProductFields extends Field
 
 		$product
 			->setLocation('post_type', '==', 'product')
+			->addTab('Rejestracja', ['placement' => 'top'])
+			->addSelect('registration', [
+				'label'         => 'Status rejestracji',
+				'instructions'  => '„Rejestracja otwarta” pokazuje przycisk „Zarejestruj się” (produkt musi mieć cenę i być dostępny w magazynie). Pozostałe statusy wyświetlają tylko napis.',
+				'choices'       => EventRegistration::choices(),
+				'default_value' => EventRegistration::SOON,
+				'allow_null'    => 0,
+				'ui'            => 0,
+			])
 			->addTab('Nagłówek', ['placement' => 'top'])
 			->addGroup('g_product', ['label' => ''])
 				->addText('subtitle', [
@@ -52,6 +62,7 @@ class ProductFields extends Field
 				->endRepeater()
 				->addFile('program', [
 					'label'         => 'Program wydarzenia (PDF)',
+					'instructions'  => 'Gdy puste, przyciski i linki do programu są ukryte (na stronie wydarzenia i w kalendarzu).',
 					'return_format' => 'array',
 					'library'       => 'all',
 					'mime_types'    => 'pdf',

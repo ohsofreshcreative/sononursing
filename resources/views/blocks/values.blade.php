@@ -32,7 +32,7 @@
 		</div>
 
 		@if (!empty($values))
-		<div @class(['__cards flex-1 gap-8', 'flex flex-col' => !$wide, 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' => $wide])>
+		<div @class(['__cards flex-1 gap-8', 'grid grid-cols-1 sm:grid-cols-2' => !$wide, 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4' => $wide])>
 			@foreach ($values as $item)
 			<div data-gsap-element="card" @class(['__card flex flex-col gap-6 px-8 py-10', 'border' => !$wide, '__card--fill' => $wide && empty($g_values['bg']['ID'])])>
 				@if (!empty($item['icon']['ID']))

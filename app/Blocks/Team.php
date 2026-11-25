@@ -51,6 +51,7 @@ class Team extends Block
 			])
 				->addText('group', [
 					'label' => 'Grupa',
+					'instructions' => 'Wpisz tylko przy pierwszej osobie w grupie. Kolejne osoby z pustym polem trafią do tej samej grupy.',
 				])
 				->addImage('image', [
 					'label' => 'Zdjęcie',
@@ -150,6 +151,7 @@ class Team extends Block
 
 	/**
 	 * Kolejne osoby z tą samą nazwą grupy trafiają do jednej sekcji.
+	 * Osoba z pustym polem „Grupa” dołącza do poprzedniej grupy.
 	 */
 	protected function groups(array $people): array
 	{
@@ -159,7 +161,7 @@ class Team extends Block
 			$title = trim($person['group'] ?? '');
 			$last = array_key_last($groups);
 
-			if ($last === null || $groups[$last]['title'] !== $title) {
+			if ($last === null || ($title !== '' && $groups[$last]['title'] !== $title)) {
 				$groups[] = ['title' => $title, 'items' => []];
 				$last = array_key_last($groups);
 			}

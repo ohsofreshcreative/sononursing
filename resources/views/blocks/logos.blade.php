@@ -32,7 +32,7 @@
 				<div class="__logos grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
 					@foreach($group['gallery'] as $image)
 					<div data-gsap-element="card" class="__logo flex h-38 items-center justify-center bg-white p-6">
-						{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'h-11 w-auto object-contain']) !!}
+						{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'size-full object-contain']) !!}
 					</div>
 					@endforeach
 				</div>

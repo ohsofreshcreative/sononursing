@@ -46,7 +46,8 @@
 				</div>
 			</div>
 
-			<div class="__arrows pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-between md:-inset-x-7">
+			{{-- Przy maks. 3 kafelkach wszystkie mieszczą się na desktopie — strzałki tylko na mniejszych ekranach --}}
+			<div @class(['__arrows pointer-events-none absolute inset-x-0 top-1/2 z-10 flex -translate-y-1/2 justify-between md:-inset-x-7', 'lg:hidden' => count($r_forwho) <= 3])>
 				<button type="button" class="__prev pointer-events-auto flex size-14 items-center justify-center rounded-full bg-white" aria-label="Poprzedni kafelek">
 					<svg class="size-4 rotate-180" viewBox="0 0 13 12" fill="currentColor" aria-hidden="true"><path d="M12.73 5.31 7.91.28a.92.92 0 0 0-1.3 0 1 1 0 0 0 0 1.37l3.23 3.38H.92a.95.95 0 0 0 0 1.94h8.92l-3.23 3.38a1 1 0 0 0 0 1.37.92.92 0 0 0 1.3 0l4.82-5.03a1 1 0 0 0 0-1.38Z"/></svg>
 				</button>

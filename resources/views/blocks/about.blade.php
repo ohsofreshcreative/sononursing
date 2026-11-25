@@ -44,10 +44,10 @@
 		@if ($hasMedia)
 		<div class="__photos relative grid grid-cols-1">
 			@if (!empty($g_about['image']['ID']))
-				{!! wp_get_attachment_image($g_about['image']['ID'], 'large', false, ['class' => '__img col-start-1 row-start-1 ml-auto aspect-3/4 w-3/4 object-cover']) !!}
+				{!! wp_get_attachment_image($g_about['image']['ID'], 'full', false, ['class' => '__img col-start-1 row-start-1 ml-auto aspect-3/4 w-3/4 object-cover']) !!}
 			@endif
 			@if (!empty($g_about['image2']['ID']))
-				{!! wp_get_attachment_image($g_about['image2']['ID'], 'large', false, ['class' => '__img col-start-1 row-start-1 mt-40 aspect-5/6 w-3/5 lg:mt-66 self-start object-cover']) !!}
+				{!! wp_get_attachment_image($g_about['image2']['ID'], 'full', false, ['class' => '__img col-start-1 row-start-1 mt-40 aspect-5/6 w-3/5 lg:mt-66 self-start object-cover']) !!}
 			@endif
 		</div>
 		@endif

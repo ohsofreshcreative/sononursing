@@ -27,6 +27,13 @@ class ThemeSettings extends Field
 				'library' => 'all',
 			])
 
+			->addTab('Nagłówek', ['placement' => 'top'])
+			->addLink('header_button', [
+				'label' => 'Przycisk w menu',
+				'instructions' => 'Np. „Zarejestruj się” z linkiem do kalendarza. Gdy pusty, przycisk jest ukryty.',
+				'return_format' => 'array',
+			])
+
 			->addTab('Dane kontaktowe (Stopka)', ['placement' => 'top'])
 			->addGroup('footer_contact', ['label' => 'Dane w pierwszej kolumnie stopki'])
 

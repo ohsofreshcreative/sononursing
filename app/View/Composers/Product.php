@@ -2,6 +2,7 @@
 
 namespace App\View\Composers;
 
+use App\Support\EventRegistration;
 use Roots\Acorn\View\Composer;
 
 class Product extends Composer
@@ -30,6 +31,8 @@ class Product extends Composer
 		$g_logos = get_field('g_logos', 'option') ?: [];
 		$g_logos['r_logos'] = $this->mergePartners($g_logos['r_logos'] ?? [], get_field('r_partners') ?: []);
 
+		$registration = $product ? EventRegistration::forProduct($product) : [];
+
 		return [
 			'g_product' => $g_product,
 			'g_logos' => $g_logos,
@@ -37,7 +40,8 @@ class Product extends Composer
 				'title' => $product->get_name(),
 				'description' => wc_format_content($product->get_description()),
 				'price' => $product->get_price_html(),
-				'open' => $product->is_purchasable() && $product->is_in_stock(),
+				'open' => $registration['open'],
+				'status' => $registration['label'],
 				'cart_url' => $product->add_to_cart_url(),
 			] : [],
 		];
