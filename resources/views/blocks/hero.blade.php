@@ -31,7 +31,7 @@
 	@endif
 
 	<div class=" __wrapper c-main relative z-10">
-		<div class="__content relative flex flex-col justify-center w-full md:w-10/12 lg:w-8/12 z-20 pt-48 pb-62">
+		<div @class(['__content relative flex flex-col justify-center w-full md:w-10/12 lg:w-8/12 z-20 pt-48', 'pb-62' => empty($r_hero), 'pb-24' => !empty($r_hero)])>
 			<h1 data-gsap-element="header" class="text-h2 text-white  m-header">
 				{{ $g_hero['title'] }}
 			</h1>
@@ -62,24 +62,24 @@
 				</x-button>
 				@endif
 			</div>
-
-			@if (!empty($r_hero))
-			<div class="__logos m-btn grid grid-cols-1 gap-6 md:grid-cols-3">
-				@foreach ($r_hero as $item)
-				<div data-gsap-element="card" class="__logo flex items-center gap-4 text-white">
-					@if (!empty($item['image']['ID']))
-					{!! wp_get_attachment_image($item['image']['ID'], 'medium', false, ['class' => 'h-16 w-auto shrink-0 object-contain', 'alt' => $item['image']['alt'] ?? '']) !!}
-					@else
-					<span class="size-16 shrink-0 border border-dashed border-white/50" aria-hidden="true"></span>
-					@endif
-					@if (!empty($item['text']))
-					<p>{{ $item['text'] }}</p>
-					@endif
-				</div>
-				@endforeach
-			</div>
-			@endif
 		</div>
+
+		@if (!empty($r_hero))
+		<div class="__logos relative z-20 grid grid-cols-1 gap-6 pb-12 md:grid-cols-3">
+			@foreach ($r_hero as $item)
+			<div data-gsap-element="card" class="__logo flex items-center gap-4 text-white">
+				@if (!empty($item['image']['ID']))
+				{!! wp_get_attachment_image($item['image']['ID'], 'medium', false, ['class' => 'h-16 w-auto shrink-0 object-contain', 'alt' => $item['image']['alt'] ?? '']) !!}
+				@else
+				<span class="size-16 shrink-0 border border-dashed border-white/50" aria-hidden="true"></span>
+				@endif
+				@if (!empty($item['text']))
+				<p>{{ $item['text'] }}</p>
+				@endif
+			</div>
+			@endforeach
+		</div>
+		@endif
 	</div>
 
 </section>
