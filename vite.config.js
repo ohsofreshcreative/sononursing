@@ -6,11 +6,11 @@ import path from 'path'
 
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const wpOrigin = env.WP_HOME || 'http://alusteel.local'
+  const wpOrigin = env.WP_HOME || 'http://smsk.local'
 
   return {
     server: {
-      host: 'alusteel.local',
+      host: 'smsk.local',
       port: 6011,
       strictPort: true,
       cors: true,
@@ -22,7 +22,7 @@ export default defineConfig(({ command, mode }) => {
       },
       hmr: {
         protocol: 'ws',
-        host: 'alusteel.local',
+        host: 'smsk.local',
         port: 6011,
       },
     },
