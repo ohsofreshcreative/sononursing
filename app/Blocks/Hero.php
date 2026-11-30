@@ -61,7 +61,7 @@ class Hero extends Block
 			->addTab('Logotypy', ['placement' => 'top'])
 			->addRepeater('r_hero', [
 				'label' => 'Logotypy pod przyciskami',
-				'instructions' => 'Gdy logo jest puste, w jego miejscu pokaże się puste pole.',
+				'instructions' => 'Pozycja bez logo nie jest wyświetlana na stronie.',
 				'layout' => 'table',
 				'max' => 4,
 				'button_label' => 'Dodaj logotyp',
@@ -130,7 +130,8 @@ class Hero extends Block
 	{
 		$fields = [
 			'g_hero' => get_field('g_hero'),
-			'r_hero' => get_field('r_hero') ?: [],
+			// Pozycje bez logo są pomijane (np. partner, którego jeszcze nie ma)
+			'r_hero' => array_values(array_filter(get_field('r_hero') ?: [], fn ($item) => ! empty($item['image']['ID']))),
 
 			'section_id' => get_field('section_id'),
 			'section_class' => get_field('section_class'),
