@@ -68,7 +68,7 @@
 		<div class="__logos relative z-20 grid grid-cols-1 gap-6 pb-12 md:grid-cols-3">
 			@foreach ($r_hero as $item)
 			<div data-gsap-element="card" class="__logo flex items-center gap-4 text-white">
-				<div class="flex size-24 shrink-0 items-center justify-center rounded-lg bg-white p-1.5">
+				<div class="flex size-24 shrink-0 items-center justify-center rounded-lg bg-white p-1">
 					{!! wp_get_attachment_image($item['image']['ID'], 'medium', false, ['class' => 'size-full object-contain', 'alt' => $item['image']['alt'] ?? '']) !!}
 				</div>
 				@if (!empty($item['text']))
