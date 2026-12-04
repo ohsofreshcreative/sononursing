@@ -111,25 +111,27 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 			@endif
 
 			@if (!empty($g_logos['r_logos']))
-			<div class="__partners flex flex-col gap-8">
+			<div class="__partners flex flex-col gap-8 border-t border-dashed border-primary-400 pt-12">
 				<h2 data-gsap-element="header" class="text-h5">{{ $g_logos['header'] ?: 'Partnerzy wydarzenia' }}</h2>
-				@foreach ($g_logos['r_logos'] as $group)
-				<div class="__group flex flex-col gap-6">
-					@if (!empty($group['title']))
-					<h3 class="text-h6 text-secondary-accent border-b border-secondary-100 pb-4">{{ $group['title'] }}</h3>
-					@endif
-					@if (!empty($group['gallery']))
-					<div class="__logos grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
-						@foreach ($group['gallery'] as $image)
-						<div data-gsap-element="card" class="__logo flex h-38 items-center justify-center bg-white p-6">
-							{{-- size-full! — WooCommerce nadpisuje img { height: auto } poza warstwą Tailwinda --}}
-							{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'size-full! object-contain']) !!}
+				<div class="__groups flex flex-wrap gap-x-12 gap-y-8">
+					@foreach ($g_logos['r_logos'] as $group)
+					<div class="__group flex flex-col gap-4">
+						@if (!empty($group['title']))
+						<h3 class="text-h7 text-secondary-accent">{{ $group['title'] }}</h3>
+						@endif
+						@if (!empty($group['gallery']))
+						<div class="__logos flex flex-wrap gap-4">
+							@foreach ($group['gallery'] as $image)
+							<div data-gsap-element="card" class="__logo flex h-20 w-36 items-center justify-center bg-white p-3">
+								{{-- size-full! — WooCommerce nadpisuje img { height: auto } poza warstwą Tailwinda --}}
+								{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'size-full! object-contain']) !!}
+							</div>
+							@endforeach
 						</div>
-						@endforeach
+						@endif
 					</div>
-					@endif
+					@endforeach
 				</div>
-				@endforeach
 			</div>
 			@endif
 		</div>
