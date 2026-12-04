@@ -109,6 +109,29 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 				</ul>
 			</div>
 			@endif
+
+			@if (!empty($g_logos['r_logos']))
+			<div class="__partners flex flex-col gap-8">
+				<h2 data-gsap-element="header" class="text-h5">{{ $g_logos['header'] ?: 'Partnerzy wydarzenia' }}</h2>
+				@foreach ($g_logos['r_logos'] as $group)
+				<div class="__group flex flex-col gap-6">
+					@if (!empty($group['title']))
+					<h3 class="text-h6 text-secondary-accent border-b border-secondary-100 pb-4">{{ $group['title'] }}</h3>
+					@endif
+					@if (!empty($group['gallery']))
+					<div class="__logos grid grid-cols-2 gap-4 md:grid-cols-3 xl:grid-cols-4">
+						@foreach ($group['gallery'] as $image)
+						<div data-gsap-element="card" class="__logo flex h-38 items-center justify-center bg-white p-6">
+							{{-- size-full! — WooCommerce nadpisuje img { height: auto } poza warstwą Tailwinda --}}
+							{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'size-full! object-contain']) !!}
+						</div>
+						@endforeach
+					</div>
+					@endif
+				</div>
+				@endforeach
+			</div>
+			@endif
 		</div>
 
 		<aside data-gsap-element="card" class="__card flex flex-col gap-8 bg-primary-800 px-8 py-12">
@@ -161,37 +184,6 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 		</aside>
 	</div>
 </section>
-
-<!--- product partners -->
-@if (!empty($g_logos['r_logos']))
-<section data-gsap-anim="section" class="s-product-partners relative bg-primary-800 text-white">
-	<div class="__wrapper c-main -spt -spb flex flex-col gap-12">
-		<h2 data-gsap-element="header" class="text-h4">{{ $g_logos['header'] ?: 'Partnerzy wydarzenia' }}</h2>
-
-		<div class="__groups flex flex-col gap-12">
-			@foreach ($g_logos['r_logos'] as $group)
-			<div class="__row flex flex-col gap-8">
-				@if (!empty($group['title']))
-				<div class="__top border-b border-secondary-100 py-6 pr-4 md:w-1/2">
-					<h3 class="text-h6 text-secondary-accent">{{ $group['title'] }}</h3>
-				</div>
-				@endif
-				@if (!empty($group['gallery']))
-				<div class="__logos grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
-					@foreach ($group['gallery'] as $image)
-					<div data-gsap-element="card" class="__logo flex h-38 items-center justify-center bg-white p-6">
-						{{-- size-full! — WooCommerce nadpisuje img { height: auto } poza warstwą Tailwinda --}}
-						{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'size-full! object-contain']) !!}
-					</div>
-					@endforeach
-				</div>
-				@endif
-			</div>
-			@endforeach
-		</div>
-	</div>
-</section>
-@endif
 
 @endwhile
 @endsection
