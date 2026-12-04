@@ -388,6 +388,25 @@ add_filter('woocommerce_add_to_cart_redirect', function () {
 	return wc_get_checkout_url();
 });
 
+/**
+ * Formularz zawiera dane jednego uczestnika, więc w koszyku jest zawsze jedno wydarzenie w ilości 1 —
+ * ponowne „Zarejestruj się” podmienia zawartość koszyka zamiast zwiększać ilość.
+ */
+add_filter('woocommerce_add_to_cart_validation', function ($passed) {
+	if ($passed && WC()->cart) {
+		WC()->cart->empty_cart();
+	}
+
+	return $passed;
+}, 20);
+
+add_filter('woocommerce_add_to_cart_quantity', fn () => 1);
+
+/**
+ * Bez komunikatu „… has been added to your cart” — po rejestracji użytkownik trafia od razu do formularza.
+ */
+add_filter('wc_add_to_cart_message_html', '__return_empty_string');
+
 
 
 

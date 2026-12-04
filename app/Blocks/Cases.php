@@ -139,7 +139,7 @@ class Cases extends Block
 	}
 
 	/**
-	 * Terminy konferencji = produkty WooCommerce (miasto w tytule, data w krótkim opisie).
+	 * Terminy konferencji = produkty WooCommerce (data w tytule, miejsce z pól ACF „Strona wydarzenia”).
 	 */
 	protected function products(): array
 	{
@@ -156,16 +156,16 @@ class Cases extends Block
 
 		return array_map(function ($product) {
 			$registration = EventRegistration::forProduct($product);
-			$program = get_field('g_product', $product->get_id())['program'] ?? null;
+			$g_product = get_field('g_product', $product->get_id()) ?: [];
 
 			return [
 				'title' => $product->get_name(),
-				'date' => wp_strip_all_tags($product->get_short_description()),
+				'place_name' => $g_product['place_name'] ?? '',
+				'place_address' => $g_product['place_address'] ?? '',
 				'url' => $product->get_permalink(),
-				'program' => $program['url'] ?? '',
+				'program' => $g_product['program']['url'] ?? '',
 				'open' => $registration['open'],
 				'status' => $registration['label'],
-				'cart_url' => $product->add_to_cart_url(),
 			];
 		}, $products);
 	}

@@ -29,7 +29,12 @@
 					<img class="size-12 shrink-0" src="{{ get_template_directory_uri() }}/resources/images/calendar.svg" alt="" />
 					<h3 class="text-h7"><a href="{{ $product['url'] }}">{{ $product['title'] }}</a></h3>
 				</div>
-				<p class="__date">{{ $product['date'] }}</p>
+				<div class="__place-info">
+					<p>{{ $product['place_name'] ?: 'Miejsce wkrótce' }}</p>
+					@if (!empty($product['place_name']) && !empty($product['place_address']))
+						<p>{{ $product['place_address'] }}</p>
+					@endif
+				</div>
 				<div class="md:text-center">
 					@if (!empty($product['program']))
 						<a class="__program underline" href="{{ $product['program'] }}" target="_blank" rel="noopener">Program wydarzenia</a>
@@ -37,7 +42,7 @@
 				</div>
 				<div class="__status md:text-center">
 					@if ($product['open'])
-						<x-button :href="$product['cart_url']" variant="primary">Zarejestruj się</x-button>
+						<x-button :href="$product['url']" variant="secondary">Zarejestruj się</x-button>
 					@else
 						<p>{{ $product['status'] }}</p>
 					@endif
