@@ -49,11 +49,22 @@ class Product extends Composer
 
 	/**
 	 * Dokleja logotypy produktu do globalnych grup: ta sama nazwa grupy = dopisanie
-	 * do istniejącej, inna nazwa = nowa grupa na końcu.
+	 * do istniejącej, inna nazwa = nowa grupa na końcu. Logotypy, które są już w opcjach
+	 * globalnych (w dowolnej grupie), są pomijane, żeby nie pokazywać ich dwa razy.
 	 */
 	protected function mergePartners(array $global, array $local): array
 	{
+		$globalIds = [];
+		foreach ($global as $existing) {
+			$globalIds = array_merge($globalIds, array_column($existing['gallery'] ?: [], 'ID'));
+		}
+
 		foreach ($local as $group) {
+			$group['gallery'] = array_values(array_filter(
+				$group['gallery'] ?: [],
+				fn ($image) => ! in_array($image['ID'] ?? null, $globalIds, true)
+			));
+
 			if (empty($group['gallery'])) {
 				continue;
 			}
@@ -73,11 +84,7 @@ class Product extends Composer
 				continue;
 			}
 
-			// Logotypy już obecne w grupie globalnej nie są dublowane.
-			$existing = array_column($global[$index]['gallery'] ?? [], 'ID');
-			$new = array_filter($group['gallery'], fn ($image) => ! in_array($image['ID'] ?? null, $existing, true));
-
-			$global[$index]['gallery'] = array_merge($global[$index]['gallery'] ?? [], array_values($new));
+			$global[$index]['gallery'] = array_merge($global[$index]['gallery'] ?? [], $group['gallery']);
 		}
 
 		return $global;
