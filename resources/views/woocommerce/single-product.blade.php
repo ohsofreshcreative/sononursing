@@ -112,12 +112,12 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 
 			@if (!empty($g_logos['r_logos']))
 			<div class="__partners flex flex-col gap-8 border-t border-dashed border-primary-400 pt-12">
-				<h2 data-gsap-element="header" class="text-h5">{{ $g_logos['header'] ?: 'Partnerzy wydarzenia' }}</h2>
-				<div class="__groups flex flex-wrap gap-x-12 gap-y-8">
+				<h2 data-gsap-element="header" class="text-h6">{{ $g_logos['header'] ?: 'Partnerzy wydarzenia' }}</h2>
+				<div class="__groups grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
 					@foreach ($g_logos['r_logos'] as $group)
 					<div class="__group flex flex-col gap-4">
 						@if (!empty($group['title']))
-						<h3 class="text-h7 text-secondary-accent">{{ $group['title'] }}</h3>
+						<p class="__label text-secondary-accent">{{ $group['title'] }}</p>
 						@endif
 						@if (!empty($group['gallery']))
 						<div class="__logos flex flex-wrap gap-4">
