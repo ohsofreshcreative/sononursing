@@ -73,7 +73,11 @@ class Product extends Composer
 				continue;
 			}
 
-			$global[$index]['gallery'] = array_merge($global[$index]['gallery'] ?? [], $group['gallery']);
+			// Logotypy już obecne w grupie globalnej nie są dublowane.
+			$existing = array_column($global[$index]['gallery'] ?? [], 'ID');
+			$new = array_filter($group['gallery'], fn ($image) => ! in_array($image['ID'] ?? null, $existing, true));
+
+			$global[$index]['gallery'] = array_merge($global[$index]['gallery'] ?? [], array_values($new));
 		}
 
 		return $global;
