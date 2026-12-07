@@ -3,15 +3,14 @@
 .b-team {
 }
 
-/*--- Figma: karty #02382e, akcent #d8ff6e — brak tokenów, kandydaci do tokenów ---*/
 .b-team {
 	color: white;
 
 	.__group {
-		color: var(--color-accent, #d8ff6e);
+		color: var(--color-secondary-200);
 	}
 
 	.__card {
-		background: #02382e;
+		background: var(--color-primary-800);
 	}
 }

@@ -2,18 +2,16 @@
 
 .b-intimate {
 }
-
-/*--- Akcent z Figmy (#d8ff6e) — kandydat do tokenu --color-accent ---*/
 .b-intimate {
 	color: white;
 
 	.__subtitle {
-		color: var(--color-accent, #d8ff6e);
+		color: var(--color-secondary-200);
 		font-weight: 700;
 	}
 
 	.__item {
-		border-color: var(--color-accent, #d8ff6e);
+		border-color: var(--color-secondary-200);
 	}
 }
 

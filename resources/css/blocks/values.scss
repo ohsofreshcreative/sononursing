@@ -42,35 +42,34 @@
 .values-swiper .info .header {
 	font-weight: bold;
 }
-/*--- Akcent z Figmy (#d8ff6e) — brak tokenu w motywie, kandydat do tokenu --color-accent ---*/
 .b-values {
 	.__subtitle {
-		color: var(--color-accent, #d8ff6e);
+		color: var(--color-secondary-200);
 		font-weight: 700;
 	}
 
 	.__card {
-		border-color: var(--color-accent, #d8ff6e);
+		border-color: var(--color-secondary-200);
 	}
 }
 
-/*--- Wariant „wide” (Zostań sponsorem): karty z tłem #02382e z Figmy — kandydat do tokenu ---*/
+/*--- Wariant „wide” (Zostań sponsorem): karty z tłem primary-800 ---*/
 .b-values .__card--fill {
-	background: #02382e;
+	background: var(--color-primary-800);
 }
 
 .b-values .__card {
 	color: white;
 }
 
-/*--- Wariant ze zdjęciem tła (Warsztaty): nakładka #02382e z Figmy — kandydat do tokenu ---*/
+/*--- Wariant ze zdjęciem tła (Warsztaty): nakładka primary-800 ---*/
 .b-values.__has-bg {
 	&::before {
 		content: '';
 		position: absolute;
 		inset: 0;
 		z-index: 1;
-		background: rgb(2 56 46 / 0.85);
+		background: rgb(var(--p-800) / 0.85);
 	}
 
 	.__card {

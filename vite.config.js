@@ -6,12 +6,12 @@ import path from 'path'
 
 export default defineConfig(({ command, mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
-  const wpOrigin = env.WP_HOME || 'http://smsk.local'
+  const wpOrigin = env.WP_HOME || 'http://sononursing.local'
 
   return {
     server: {
-      host: 'smsk.local',
-      port: 6011,
+      host: 'sononursing.local',
+      port: 6012,
       strictPort: true,
       cors: true,
       proxy: {
@@ -22,13 +22,13 @@ export default defineConfig(({ command, mode }) => {
       },
       hmr: {
         protocol: 'ws',
-        host: 'smsk.local',
-        port: 6011,
+        host: 'sononursing.local',
+        port: 6012,
       },
     },
 
     base: command === 'build'
-      ? '/wp-content/themes/smsk/public/build/'
+      ? '/wp-content/themes/sononursing/public/build/'
       : '/build/',
 
     plugins: [

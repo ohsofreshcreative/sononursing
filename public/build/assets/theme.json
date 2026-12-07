@@ -1559,6 +1559,11 @@
           "color": "rgb(var(--s-300))"
         },
         {
+          "name": "Secondary (400)",
+          "slug": "secondary-400",
+          "color": "rgb(var(--s-400))"
+        },
+        {
           "name": "Secondary (500)",
           "slug": "secondary-500",
           "color": "rgb(var(--s-500))"
@@ -1572,6 +1577,11 @@
           "name": "Secondary (900)",
           "slug": "secondary-900",
           "color": "rgb(var(--s-900))"
+        },
+        {
+          "name": "Secondary (Dark)",
+          "slug": "secondary-dark",
+          "color": "rgb(var(--s-dark))"
         },
         {
           "name": "Secondary (Accent)",

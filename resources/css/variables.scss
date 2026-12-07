@@ -825,7 +825,7 @@ h6,
 
 .fixed-top.scrollDown {
 	background-color: var(--color-main) !important;
-	box-shadow: 0 3px 5px rgba(27, 106, 23, 0.2) !important;
+	box-shadow: 0 3px 5px rgb(var(--p-500) / 0.2) !important;
 }
 
 .fixed-top.scrollDown .nav-link {

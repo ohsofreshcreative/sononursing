@@ -15,13 +15,13 @@
 	}
 }
 
-/*--- Grupy logotypów: akcent z Figmy (#d8ff6e, #e0f6a1) — brak tokenów, kandydaci do tokenów ---*/
+/*--- Grupy logotypów ---*/
 .b-logos {
 	.__title {
-		color: var(--color-accent, #d8ff6e);
+		color: var(--color-secondary-200);
 	}
 
 	.__top {
-		border-color: var(--color-accent-light, #e0f6a1);
+		border-color: var(--color-secondary-100);
 	}
 }

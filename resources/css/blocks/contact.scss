@@ -1,5 +1,4 @@
-/*--- Wariant z formularzem (Zostań sponsorem). Kolory z Figmy: akcent #d8ff6e, przycisk #036f5c,
-      nakładka #02382e — brak tokenów, kandydaci do tokenów. ---*/
+/*--- Wariant z formularzem (Zostań sponsorem). ---*/
 .b-contact--form {
 	color: white;
 
@@ -12,7 +11,7 @@
 	}
 
 	.__subtitle {
-		color: var(--color-accent, #d8ff6e);
+		color: var(--color-secondary-200);
 		font-weight: 700;
 	}
 
@@ -68,7 +67,7 @@
 	.wpcf7-form .wpcf7-submit {
 		justify-self: start;
 		padding: 20px 48px;
-		background: #036f5c;
+		background: var(--color-primary);
 		color: white;
 		border: 0;
 		border-radius: 16px;
@@ -79,7 +78,7 @@
 
 /*--- CF7 blokuje przycisk do zaznaczenia zgody — wygląd jak w Figmie także w stanie disabled ---*/
 .b-contact--form .wpcf7 .wpcf7-submit:disabled {
-	background: #036f5c;
+	background: var(--color-primary);
 	color: white;
 	opacity: 0.8;
 }

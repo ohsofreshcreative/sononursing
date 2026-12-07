@@ -2,14 +2,12 @@
 
 .b-agenda {
 }
-
-/*--- Akcent z Figmy (#d8ff6e) — brak tokenu w motywie, kandydat do tokenu --color-accent ---*/
 .b-agenda {
 	color: white;
 
 	.__subtitle,
 	.__number {
-		color: var(--color-accent, #d8ff6e);
+		color: var(--color-secondary-200);
 		font-weight: 700;
 	}
 

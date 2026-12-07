@@ -1,9 +1,8 @@
 /* charsi:block slug=cases version=1 schema=1 sha=da33c33d2f8cda6b */
 
-/*--- Figma: kreska #acdf15, wiersze #bfe4dd / #9dd4ca — brak tokenów, kandydaci do tokenów ---*/
 .b-cases {
 	.__wrapper {
-		border-top: 2px dashed #acdf15;
+		border-top: 2px dashed var(--color-secondary-300);
 		padding-top: 56px;
 	}
 
@@ -14,11 +13,11 @@
 	}
 
 	.__row:nth-child(odd) {
-		background: #bfe4dd;
+		background: var(--color-primary-50);
 	}
 
 	.__row:nth-child(even) {
-		background: #9dd4ca;
+		background: var(--color-primary-100);
 	}
 }
 
