@@ -1559,11 +1559,6 @@
           "color": "rgb(var(--s-300))"
         },
         {
-          "name": "Secondary (400)",
-          "slug": "secondary-400",
-          "color": "rgb(var(--s-400))"
-        },
-        {
           "name": "Secondary (500)",
           "slug": "secondary-500",
           "color": "rgb(var(--s-500))"
