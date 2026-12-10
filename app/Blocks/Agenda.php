@@ -50,6 +50,13 @@ class Agenda extends Block
 					'label' => 'Przycisk',
 					'return_format' => 'array',
 				])
+				->addFile('pdf', [
+					'label' => 'Program (PDF)',
+					'instructions' => 'Gdy dodany, pod listą pojawi się przycisk „Sprawdź szczegóły” otwierający PDF.',
+					'return_format' => 'array',
+					'library' => 'all',
+					'mime_types' => 'pdf',
+				])
 			->endGroup()
 
 			/*--- ZAGADNIENIA ---*/

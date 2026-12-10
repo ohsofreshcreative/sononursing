@@ -29,7 +29,7 @@ $gridClass .= ' md:grid-cols-' . min($itemCount, 5); // Handles 2, 3, 4, 5 items
 		@if (!empty($r_numbers))
 		<div class="__cards grid {{ $gridClass }} gap-8 @if (!empty($header)) mt-14 @endif">
 			@foreach ($r_numbers as $item)
-			<div data-gsap-element="card" class="__card relative flex flex-col items-center gap-4 p-10 text-center text-white">
+			<div data-gsap-element="card" class="__card relative flex flex-col items-center gap-4 px-10 text-center text-white">
 				@if (!empty($item['icon']['ID']))
 				{!! wp_get_attachment_image($item['icon']['ID'], 'thumbnail', false, ['class' => '__icon h-8 w-auto', 'alt' => '']) !!}
 				@endif

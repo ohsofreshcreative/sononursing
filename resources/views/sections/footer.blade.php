@@ -6,7 +6,7 @@
 	<div class="c-main __wrapper relative z-10">
 		<div class="__widgets grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-1 md:gap-10 footer-py *:border-t *:border-dashed *:border-primary-400 *:pt-6">
 
-			<div class="flex flex-col gap-4 mb-10 md:mb-0">
+			<div class="flex flex-col gap-4 mb-10 md:mb-0 !border-t-0">
 
 				@if(!empty($footer_contact['address']))
 				@if(!empty($logo_footer))

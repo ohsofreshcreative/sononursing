@@ -34,9 +34,14 @@
 				@endforeach
 			</ol>
 			@endif
-			@if (!empty($g_agenda['button']['url']))
+			@if (!empty($g_agenda['button']['url']) || !empty($g_agenda['pdf']['url']))
 				<div class="inline-buttons m-btn">
-					<x-button :href="$g_agenda['button']['url']" :target="$g_agenda['button']['target'] ?: null" variant="secondary">{{ $g_agenda['button']['title'] ?: $g_agenda['button']['url'] }}</x-button>
+					@if (!empty($g_agenda['button']['url']))
+						<x-button :href="$g_agenda['button']['url']" :target="$g_agenda['button']['target'] ?: null" variant="secondary">{{ $g_agenda['button']['title'] ?: $g_agenda['button']['url'] }}</x-button>
+					@endif
+					@if (!empty($g_agenda['pdf']['url']))
+						<x-button :href="$g_agenda['pdf']['url']" target="_blank" rel="noopener" variant="secondary">Sprawdź szczegóły</x-button>
+					@endif
 				</div>
 			@endif
 		</div>

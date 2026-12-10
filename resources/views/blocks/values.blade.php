@@ -27,7 +27,7 @@
 			<h2 data-gsap-element="header" @class(['text-h4 !text-white' => !$wide, 'text-h3' => $wide && empty($g_values['bg']['ID']), 'text-h1 max-w-3xl' => !empty($g_values['bg']['ID'])])>{{ $g_values['header'] }}</h2>
 			@endif
 			@if (!empty($g_values['text']))
-			<div data-gsap-element="txt" class="__txt m-btn">{!! $g_values['text'] !!}</div>
+			<div data-gsap-element="txt" @class(['__txt m-btn', 'text-white' => !$wide])>{!! $g_values['text'] !!}</div>
 			@endif
 		</div>
 

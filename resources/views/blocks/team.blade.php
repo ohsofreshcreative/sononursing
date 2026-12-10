@@ -23,7 +23,7 @@
 				@if (!empty($group['title']))
 					<h3 class="__group m-header text-h6">{{ $group['title'] }}</h3>
 				@endif
-				<div @class(['__cards grid grid-cols-1 gap-8', 'md:grid-cols-2' => count($group['items']) <= 2, 'md:grid-cols-2 lg:grid-cols-3' => count($group['items']) > 2])>
+				<div class="__cards grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
 					@foreach ($group['items'] as $item)
 					<div class="__card flex flex-col px-8 py-10 shadow-lg">
 						@if (!empty($item['image']['ID']))

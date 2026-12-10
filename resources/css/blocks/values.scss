@@ -62,6 +62,11 @@
 	color: white;
 }
 
+/*--- Treść WYSIWYG w lewej kolumnie dziedziczy text-white z wrappera ---*/
+.b-values .__txts .__txt.text-white :is(p, b, strong, ul, li, a) {
+	color: inherit;
+}
+
 /*--- Wariant ze zdjęciem tła (Warsztaty): nakładka primary-800 ---*/
 .b-values.__has-bg {
 	&::before {
