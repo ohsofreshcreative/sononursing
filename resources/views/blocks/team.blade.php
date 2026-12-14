@@ -27,7 +27,7 @@
 					@foreach ($group['items'] as $item)
 					<div class="__card flex flex-col px-8 py-10 shadow-lg">
 						@if (!empty($item['image']['ID']))
-							{!! wp_get_attachment_image($item['image']['ID'], 'large', false, ['class' => '__img m-img h-56 w-full object-cover']) !!}
+							{!! wp_get_attachment_image($item['image']['ID'], 'large', false, ['class' => '__img m-img rounded-full object-cover ' . ($loop->parent->first ? 'size-56' : 'size-40')]) !!}
 						@endif
 						@if (!empty($item['header']))
 							<p class="m-header text-h7">{{ $item['header'] }}</p>
