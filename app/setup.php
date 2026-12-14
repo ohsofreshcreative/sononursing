@@ -375,6 +375,17 @@ add_filter('gettext_woocommerce', function ($translation, $text) {
 }, 10, 2);
 
 /**
+ * Checkout: pole „Uwagi do zamówienia” bez placeholdera.
+ */
+add_filter('woocommerce_checkout_fields', function ($fields) {
+	if (isset($fields['order']['order_comments'])) {
+		$fields['order']['order_comments']['placeholder'] = '';
+	}
+
+	return $fields;
+});
+
+/**
  * Widżet „Produkty” (np. „Najbliższe terminy” w stopce) — ta sama kolejność co kalendarz,
  * czyli ręczna kolejność z Produkty → Sortowanie.
  */

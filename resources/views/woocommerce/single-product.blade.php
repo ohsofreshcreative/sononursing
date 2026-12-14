@@ -81,7 +81,7 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 
 <!--- product description -->
 <section data-gsap-anim="section" class="s-product-description relative text-white">
-	<div class="__wrapper c-main -spt -spb grid grid-cols-1 items-start gap-14 lg:grid-cols-3">
+	<div class="__wrapper c-main -spb grid grid-cols-1 items-start gap-14 lg:grid-cols-3">
 		<div class="__left flex flex-col gap-8 lg:col-span-2">
 			<div class="__txts">
 				<h2 data-gsap-element="header" class="text-h5 m-header">O wydarzeniu</h2>
@@ -113,7 +113,7 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 			@if (!empty($g_logos['r_logos']))
 			<div class="__partners flex flex-col gap-8 border-t border-dashed border-primary-400 pt-12">
 				<h2 data-gsap-element="header" class="text-h6">{{ $g_logos['header'] ?: 'Partnerzy wydarzenia' }}</h2>
-				<div class="__groups grid grid-cols-1 gap-8 sm:grid-cols-2 xl:grid-cols-4">
+				<div class="__groups grid grid-cols-1 gap-8 sm:grid-cols-2">
 					@foreach ($g_logos['r_logos'] as $group)
 					<div class="__group flex flex-col gap-4">
 						@if (!empty($group['title']))

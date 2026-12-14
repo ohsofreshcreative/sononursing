@@ -300,7 +300,7 @@
 	/* pola */
 	input.input-text,
 	select,
-	textarea,
+	textarea.input-text,
 	.select2-container .select2-selection--single {
 		background-color: var(--checkout-field);
 		border: 1px solid var(--checkout-field-border);
