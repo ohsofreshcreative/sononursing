@@ -26,16 +26,16 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 					<span class="text-secondary-accent">{{ $event['title'] ?? get_the_title() }}</span>
 				</h1>
 
+				@if ((empty($event['open']) && !empty($event['status'])) || !empty($g_product['program']['url']))
 				<div class="inline-buttons m-btn">
-					@if (!empty($event['open']))
-					<x-button :href="$event['cart_url']" variant="secondary" data-gsap-element="btn">Zarejestruj się</x-button>
-					@elseif (!empty($event['status']))
+					@if (empty($event['open']) && !empty($event['status']))
 					<p class="text-h6">{{ $event['status'] }}</p>
 					@endif
 					@if (!empty($g_product['program']['url']))
 					<x-button :href="$g_product['program']['url']" variant="white" target="_blank" rel="noopener" data-gsap-element="btn">Pobierz program</x-button>
 					@endif
 				</div>
+				@endif
 			</div>
 
 			@if (!empty($g_product['certificates']))

@@ -18,26 +18,46 @@
 				margin-bottom: 0;
 			}
 
-			li {
+			> li {
 				position: relative;
 				margin-bottom: 0.5em;
-				display: flex;
-				gap: 8px;
-				align-items: center;
+				padding-left: 22px;
 
 				&::before {
 					content: url('@images/pointer.svg');
-					position: relative;
+					position: absolute;
 					left: 0;
-					top: -6px;
+					top: 0;
 					width: 14px;
 					height: 14px;
-					background-size: contain;
-					background-repeat: no-repeat;
-					background-position: center;
 				}
 			}
 		}
+
+		ol {
+			margin-top: 8px;
+			margin-bottom: 24px;
+			list-style: decimal;
+			padding-left: 1.5rem;
+
+			&:last-child {
+				margin-bottom: 0;
+			}
+
+			> li {
+				margin-bottom: 0.5em;
+			}
+		}
+	}
+}
+
+/*--- BIAŁE TREŚCI (poza jasnymi tłami) — globalne kolory ul/li/strong/a są poza warstwą Tailwinda ---*/
+
+.b-wysiwyg:not(.section-white, .section-light) {
+	.__wrapper > h4,
+	.__txt,
+	.__txt :is(h1, h2, h3, h4, h5, h6, p, ul, ol, li, b, strong, a:not(.btn)) {
+		color: #fff;
 	}
 }
 
@@ -54,6 +74,7 @@
 			li {
 				display: list-item;
 				position: static;
+				padding-left: 0;
 				margin-bottom: 0.5em;
 
 				&::before {

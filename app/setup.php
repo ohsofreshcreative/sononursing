@@ -356,6 +356,7 @@ add_action('woocommerce_before_cart_table', function () {
 
 /**
  * Checkout: nagłówek nad formularzem i "Podsumowanie" zamiast "Twoje zamówienie".
+ * Strona podziękowania: "Dane do faktury" zamiast "Adres rozliczeniowy".
  */
 add_action('woocommerce_checkout_before_customer_details', function () {
 	echo '<h4 class="checkout-heading">' . esc_html__('Zarejestruj się', 'sage') . '</h4>';
@@ -364,6 +365,10 @@ add_action('woocommerce_checkout_before_customer_details', function () {
 add_filter('gettext_woocommerce', function ($translation, $text) {
 	if ($text === 'Your order' && function_exists('is_checkout') && is_checkout()) {
 		return __('Podsumowanie', 'sage');
+	}
+
+	if ($text === 'Billing address' && function_exists('is_order_received_page') && is_order_received_page()) {
+		return __('Dane do faktury', 'sage');
 	}
 
 	return $translation;
