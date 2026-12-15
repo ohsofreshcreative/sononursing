@@ -113,16 +113,16 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 			@if (!empty($g_logos['r_logos']))
 			<div class="__partners flex flex-col gap-8 border-t border-dashed border-primary-400 pt-12">
 				<h2 data-gsap-element="header" class="text-h6">{{ $g_logos['header'] ?: 'Partnerzy wydarzenia' }}</h2>
-				<div class="__groups grid grid-cols-1 gap-8 sm:grid-cols-2">
+				<div class="__groups flex flex-wrap gap-x-6 gap-y-8">
 					@foreach ($g_logos['r_logos'] as $group)
 					<div class="__group flex flex-col gap-4">
 						@if (!empty($group['title']))
-						<p class="__label text-secondary-accent">{{ $group['title'] }}</p>
+						<p class="__label whitespace-nowrap text-secondary-accent">{{ $group['title'] }}</p>
 						@endif
 						@if (!empty($group['gallery']))
-						<div class="__logos flex flex-wrap gap-4">
+						<div class="__logos flex gap-2">
 							@foreach ($group['gallery'] as $image)
-							<div data-gsap-element="card" class="__logo flex h-20 w-36 items-center justify-center bg-white p-3">
+							<div data-gsap-element="card" class="__logo flex h-14 w-24 items-center justify-center bg-white p-2">
 								{{-- size-full! — WooCommerce nadpisuje img { height: auto } poza warstwą Tailwinda --}}
 								{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'size-full! object-contain']) !!}
 							</div>
