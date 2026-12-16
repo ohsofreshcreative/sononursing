@@ -175,12 +175,12 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 
 			<div class="__buttons flex flex-col gap-4">
 				@if (!empty($event['open']))
-				<x-button :href="$event['cart_url']" variant="secondary" class="w-full text-center" data-gsap-element="btn">Zarejestruj się</x-button>
+				<x-button :href="$event['cart_url']" variant="secondary" class="w-full text-center">Zarejestruj się</x-button>
 				@elseif (!empty($event['status']))
 				<p>{{ $event['status'] }}</p>
 				@endif
 				@if (!empty($g_product['program']['url']))
-				<x-button :href="$g_product['program']['url']" variant="white" class="w-full text-center" target="_blank" rel="noopener" data-gsap-element="btn">Pobierz program</x-button>
+				<x-button :href="$g_product['program']['url']" variant="white" class="w-full text-center" target="_blank" rel="noopener">Pobierz program</x-button>
 				@endif
 			</div>
 		</aside>
