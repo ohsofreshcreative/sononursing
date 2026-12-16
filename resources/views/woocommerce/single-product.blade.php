@@ -155,7 +155,7 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 				@if (!empty($g_product['date']))
 				<div class="flex items-start gap-4">
 					<img class="size-8 shrink-0" src="{{ get_template_directory_uri() }}/resources/images/date.svg" alt="" />
-					<div class="flex flex-col gap-2">
+					<div class="flex flex-col gap-2 test">
 						<p class="__strong">{{ $g_product['date'] }}</p>
 						@if (!empty($g_product['time']))
 						<p class="__small text-primary-100">{{ $g_product['time'] }}</p>
