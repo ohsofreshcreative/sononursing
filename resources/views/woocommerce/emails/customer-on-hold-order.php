@@ -31,7 +31,6 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
 $event_name = '';
 $event_date = '';
 $event_place = '';
-$event_city = '';
 
 // Pobierz produkty z zamówienia
 $items = $order->get_items();
@@ -43,29 +42,17 @@ if ( ! empty( $items ) ) {
     $product = $item->get_product();
 
     if ( $product ) {
-        $product_id = $product->get_id();
-        
-        // Pobierz dane z pól ACF na podstawie ID produktu
         $event_name = $product->get_name();
-        $event_date_raw = get_field('event_date', $product_id); // Format Ymd
-        $event_place = get_field('miejsce', $product_id);
-        $event_city = get_field('city', $product_id);
 
-        // Sformatuj datę do czytelnej formy, np. "13-15 maja 2026"
-        // Ta część może wymagać dostosowania, jeśli masz pole na datę końcową
-        if($event_date_raw) {
-            $date_obj = date_create_from_format('Ymd', $event_date_raw);
-            if ($date_obj) {
-                // Ustawienie polskiej lokalizacji dla nazw miesięcy
-                setlocale(LC_TIME, 'pl_PL.UTF-8');
-                $event_date = strftime('%e %B %Y', $date_obj->getTimestamp());
-            }
-        }
+        // Data i miejsce z grupy „Nagłówek” produktu (App\Fields\ProductFields) — pola tekstowe
+        $g_product = get_field( 'g_product', $product->get_id() ) ?: [];
+        $event_date = $g_product['date'] ?? '';
+        $event_place = implode( ', ', array_filter( [ $g_product['place_name'] ?? '', $g_product['place_address'] ?? '' ] ) );
     }
 }
 ?>
 
-<p>potwierdzamy rejestrację na <?php echo esc_html( $event_name ); ?>, które odbędą się w dniu <?php echo esc_html( $event_date ); ?> w <?php echo esc_html( $event_place ); ?>. <b>Twoje zgłoszenie oczekuje na płatność.</b></p>
+<p>potwierdzamy rejestrację na <?php echo esc_html( $event_name ?: 'warsztaty' ); ?><?php if ( $event_date ) : ?>, które odbędą się w dniu <?php echo esc_html( $event_date ); ?><?php endif; ?><?php if ( $event_place ) : ?> w <?php echo esc_html( $event_place ); ?><?php endif; ?>. <b>Twoje zgłoszenie oczekuje na płatność.</b></p>
 
 <?php
 

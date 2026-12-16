@@ -27,6 +27,7 @@ do_action( 'woocommerce_email_header', $email_heading, $email ); ?>
 <?php
 // Inicjalizacja zmiennych na dane wydarzenia
 
+$event_name = '';
 $event_date = '';
 $event_place = '';
 
@@ -40,6 +41,8 @@ if ( ! empty( $items ) ) {
     $product = $item->get_product();
 
     if ( $product ) {
+        $event_name = $product->get_name();
+
         // Data i miejsce z grupy „Nagłówek” produktu (App\Fields\ProductFields) — pola tekstowe
         $g_product = get_field( 'g_product', $product->get_id() ) ?: [];
         $event_date = $g_product['date'] ?? '';
@@ -52,7 +55,7 @@ if ( ! empty( $items ) ) {
 
 <p>Dzień dobry,</p>
 
-<p>potwierdzamy rejestrację na warsztaty<?php if ( $event_date ) : ?>, które odbędą się w dniu <?php echo esc_html( $event_date ); ?><?php endif; ?><?php if ( $event_place ) : ?> w <?php echo esc_html( $event_place ); ?><?php endif; ?>.</p>
+<p>potwierdzamy rejestrację na <?php echo esc_html( $event_name ?: 'warsztaty' ); ?><?php if ( $event_date ) : ?>, które odbędą się w dniu <?php echo esc_html( $event_date ); ?><?php endif; ?><?php if ( $event_place ) : ?> w <?php echo esc_html( $event_place ); ?><?php endif; ?>.</p>
 
 
 <p>Status Twojej rejestracji na warsztaty został zmieniony na:

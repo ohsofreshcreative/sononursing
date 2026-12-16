@@ -24,6 +24,30 @@ if ( ! defined( 'ABSPATH' ) ) {
  */
 do_action( 'woocommerce_email_header', $email_heading ); ?>
 
+<?php
+// Inicjalizacja zmiennych na dane wydarzenia
+
+$event_date = '';
+$event_place = '';
+
+// Pobierz produkty z zamówienia
+$items = $order->get_items();
+
+// Sprawdź, czy są produkty w zamówieniu
+if ( ! empty( $items ) ) {
+    // Pobierz pierwszy produkt z zamówienia
+    $item = array_shift( $items );
+    $product = $item->get_product();
+
+    if ( $product ) {
+        // Data i miejsce z grupy „Nagłówek” produktu (App\Fields\ProductFields) — pola tekstowe
+        $g_product = get_field( 'g_product', $product->get_id() ) ?: [];
+        $event_date = $g_product['date'] ?? '';
+        $event_place = implode( ', ', array_filter( [ $g_product['place_name'] ?? '', $g_product['place_address'] ?? '' ] ) );
+    }
+}
+?>
+
 <p>Ta wiadomość jest generowana automatycznie, prosimy na nią nie odpowiadać</p>
 
 <p>Dzień dobry,</p>
