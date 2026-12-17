@@ -14,7 +14,7 @@
 			'flip' => $flip ?? false,
 		]])
 		@include('partials.block-preview-items', [
-			'previewItems' => $g_logos['gallery'] ?? [],
+			'previewItems' => $g_logos['logos'] ?? [],
 			'previewLabel' => 'Logotypy',
 			'previewLimit' => 8,
 		])

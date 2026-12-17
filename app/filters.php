@@ -35,6 +35,11 @@ add_filter( 'woocommerce_breadcrumb_defaults', function ( $defaults ) {
     return $defaults;
 } );
 
+/*--- CHECKOUT: TEKST PRZYCISKU ZAMÓWIENIA ---*/
+add_filter('woocommerce_order_button_text', function () {
+    return 'Zarejestruj się';
+});
+
 
 
 /**

@@ -56,16 +56,18 @@ class Product extends Composer
 	{
 		$globalIds = [];
 		foreach ($global as $existing) {
-			$globalIds = array_merge($globalIds, array_column($existing['gallery'] ?: [], 'ID'));
+			foreach (($existing['logos'] ?? []) ?: [] as $logo) {
+				$globalIds[] = $logo['image']['ID'] ?? null;
+			}
 		}
 
 		foreach ($local as $group) {
-			$group['gallery'] = array_values(array_filter(
-				$group['gallery'] ?: [],
-				fn ($image) => ! in_array($image['ID'] ?? null, $globalIds, true)
+			$group['logos'] = array_values(array_filter(
+				($group['logos'] ?? []) ?: [],
+				fn ($logo) => ! empty($logo['image']['ID']) && ! in_array($logo['image']['ID'], $globalIds, true)
 			));
 
-			if (empty($group['gallery'])) {
+			if (empty($group['logos'])) {
 				continue;
 			}
 
@@ -80,11 +82,11 @@ class Product extends Composer
 			}
 
 			if ($index === null) {
-				$global[] = ['title' => $title, 'gallery' => $group['gallery']];
+				$global[] = ['title' => $title, 'logos' => $group['logos']];
 				continue;
 			}
 
-			$global[$index]['gallery'] = array_merge($global[$index]['gallery'] ?? [], $group['gallery']);
+			$global[$index]['logos'] = array_merge(($global[$index]['logos'] ?? []) ?: [], $group['logos']);
 		}
 
 		return $global;

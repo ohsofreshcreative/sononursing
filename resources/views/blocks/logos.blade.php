@@ -28,29 +28,31 @@
 					<span class="text-h7" aria-hidden="true">{{ sprintf('%02d', $loop->iteration) }}</span>
 				</div>
 				@endif
-				@if(!empty($group['gallery']))
+				@if(!empty($group['logos']))
 				<div class="__logos grid grid-cols-2 gap-4 md:grid-cols-4 md:gap-8">
-					@foreach($group['gallery'] as $image)
-					<div data-gsap-element="card" class="__logo flex h-38 items-center justify-center bg-white p-6">
-						{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'size-full object-contain']) !!}
-					</div>
+					@foreach($group['logos'] as $logo)
+					@continue(empty($logo['image']['ID']))
+					<x-logo-link :link="$logo['link']" data-gsap-element="card" class="__logo flex h-38 items-center justify-center bg-white p-6">
+						{!! wp_get_attachment_image($logo['image']['ID'], 'medium', false, ['class' => 'size-full object-contain']) !!}
+					</x-logo-link>
 					@endforeach
 				</div>
 				@endif
 			</div>
 			@endforeach
 		</div>
-		@elseif(!empty($g_logos['gallery']))
+		@elseif(!empty($g_logos['logos']))
 		<div class="__logos relative w-full overflow-hidden">
 			<div class="__track flex w-max items-center gap-6 animate-infinite-scroll">
 				@for ($copy = 0; $copy < 4; $copy++)
-					@foreach($g_logos['gallery'] as $image)
-					<div class="__logo radius bg-white flex items-center justify-center px-12 py-6 shrink-0" @if($copy > 0) aria-hidden="true" @endif>
+					@foreach($g_logos['logos'] as $logo)
+					@continue(empty($logo['image']['ID']))
+					<x-logo-link :link="$logo['link']" :tabindex="$copy > 0 ? '-1' : null" :aria-hidden="$copy > 0 ? 'true' : null" class="__logo radius bg-white flex items-center justify-center px-12 py-6 shrink-0">
 						<img
-							src="{{ $image['url'] }}"
-							alt="{{ $image['alt'] ?? '' }}"
+							src="{{ $logo['image']['url'] }}"
+							alt="{{ $logo['image']['alt'] ?? '' }}"
 							class="w-auto h-10 object-contain" />
-					</div>
+					</x-logo-link>
 					@endforeach
 				@endfor
 			</div>

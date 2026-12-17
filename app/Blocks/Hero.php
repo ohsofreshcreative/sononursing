@@ -74,6 +74,10 @@ class Hero extends Block
 			->addText('text', [
 				'label' => 'Podpis',
 			])
+			->addLink('link', [
+				'label' => 'Link',
+				'return_format' => 'array',
+			])
 			->endRepeater()
 
 			/*--- USTAWIENIA BLOKU ---*/

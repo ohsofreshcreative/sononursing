@@ -21,24 +21,43 @@ class OLogos extends Options
         $logos
             ->addGroup('g_logos', ['label' => ''])
             ->addText('header', ['label' => 'Tytuł'])
-            ->addGallery('gallery', [
+            ->addRepeater('logos', [
                 'label'        => 'Logotypy',
-                'preview_size' => 'thumbnail',
-                'library'      => 'all',
-                'min'          => 0,
+                'layout'       => 'table',
+                'button_label' => 'Dodaj logotyp',
             ])
+            ->addImage('image', [
+                'label'         => 'Logo',
+                'return_format' => 'array',
+                'preview_size'  => 'thumbnail',
+            ])
+            ->addLink('link', [
+                'label'         => 'Link',
+                'return_format' => 'array',
+            ])
+            ->endRepeater()
             ->addRepeater('r_logos', [
                 'label'        => 'Grupy logotypów',
-                'instructions' => 'Gdy grupy są uzupełnione, blok pokazuje je zamiast przewijanej galerii.',
+                'instructions' => 'Gdy grupy są uzupełnione, blok pokazuje je zamiast przewijanego paska logotypów.',
                 'layout'       => 'block',
                 'button_label' => 'Dodaj grupę',
             ])
             ->addText('title', ['label' => 'Nazwa grupy'])
-            ->addGallery('gallery', [
+            ->addRepeater('logos', [
                 'label'        => 'Logotypy',
-                'preview_size' => 'thumbnail',
-                'library'      => 'all',
+                'layout'       => 'table',
+                'button_label' => 'Dodaj logotyp',
             ])
+            ->addImage('image', [
+                'label'         => 'Logo',
+                'return_format' => 'array',
+                'preview_size'  => 'thumbnail',
+            ])
+            ->addLink('link', [
+                'label'         => 'Link',
+                'return_format' => 'array',
+            ])
+            ->endRepeater()
             ->endRepeater()
             ->endGroup();
 

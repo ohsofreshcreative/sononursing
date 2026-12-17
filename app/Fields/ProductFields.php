@@ -39,12 +39,21 @@ class ProductFields extends Field
 					'return_format' => 'array',
 					'preview_size'  => 'medium',
 				])
-				->addGallery('certificates', [
+				->addRepeater('certificates', [
 					'label'        => 'Certyfikaty / logotypy w nagłówku',
-					'preview_size' => 'thumbnail',
-					'library'      => 'all',
-					'min'          => 0,
+					'layout'       => 'table',
+					'button_label' => 'Dodaj logotyp',
 				])
+					->addImage('image', [
+						'label'         => 'Logo',
+						'return_format' => 'array',
+						'preview_size'  => 'thumbnail',
+					])
+					->addLink('link', [
+						'label'         => 'Link',
+						'return_format' => 'array',
+					])
+				->endRepeater()
 				->addText('place_name', ['label' => 'Miejsce — nazwa'])
 				->addText('place_address', ['label' => 'Miejsce — adres'])
 				->addText('date', ['label' => 'Data'])
@@ -77,11 +86,21 @@ class ProductFields extends Field
 				'button_label' => 'Dodaj grupę',
 			])
 				->addText('title', ['label' => 'Nazwa grupy'])
-				->addGallery('gallery', [
+				->addRepeater('logos', [
 					'label'        => 'Logotypy',
-					'preview_size' => 'thumbnail',
-					'library'      => 'all',
+					'layout'       => 'table',
+					'button_label' => 'Dodaj logotyp',
 				])
+					->addImage('image', [
+						'label'         => 'Logo',
+						'return_format' => 'array',
+						'preview_size'  => 'thumbnail',
+					])
+					->addLink('link', [
+						'label'         => 'Link',
+						'return_format' => 'array',
+					])
+				->endRepeater()
 			->endRepeater();
 
 		return [$product];

@@ -66,7 +66,7 @@ class Checkout_Validation {
             'participant_city'       => 'Miejscowość uczestnika',
             'participant_phone'      => 'Numer telefonu uczestnika',
             'participant_mail'       => 'Email uczestnika',
-            'participant_stanowisko' => 'Stanowisko uczestnika',
+            'participant_stanowisko' => 'Zawód uczestnika',
             'participant_recepty'    => 'Uprawnienia do wystawiania recept',
             'participant_option_one' => 'Odpowiedź na pytanie o nr prawa wykonywania zawodu',
         ];

@@ -40,8 +40,11 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 
 			@if (!empty($g_product['certificates']))
 			<div class="__certificates flex items-center gap-6">
-				@foreach ($g_product['certificates'] as $image)
-				{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'h-18! w-auto object-contain', 'alt' => $image['alt'] ?? '']) !!}
+				@foreach ($g_product['certificates'] as $logo)
+				@continue(empty($logo['image']['ID']))
+				<x-logo-link :link="$logo['link']">
+					{!! wp_get_attachment_image($logo['image']['ID'], 'medium', false, ['class' => 'h-18! w-auto object-contain', 'alt' => $logo['image']['alt'] ?? '']) !!}
+				</x-logo-link>
 				@endforeach
 			</div>
 			@endif
@@ -119,13 +122,14 @@ przez generoi/sage-woocommerce. Dane: App\View\Composers\Product.
 						@if (!empty($group['title']))
 						<p class="__label whitespace-nowrap text-secondary-accent">{{ $group['title'] }}</p>
 						@endif
-						@if (!empty($group['gallery']))
+						@if (!empty($group['logos']))
 						<div class="__logos flex gap-2">
-							@foreach ($group['gallery'] as $image)
-							<div data-gsap-element="card" class="__logo flex h-14 w-24 items-center justify-center bg-white p-2">
+							@foreach ($group['logos'] as $logo)
+							@continue(empty($logo['image']['ID']))
+							<x-logo-link :link="$logo['link']" data-gsap-element="card" class="__logo flex h-14 w-24 items-center justify-center bg-white p-2">
 								{{-- size-full! — WooCommerce nadpisuje img { height: auto } poza warstwą Tailwinda --}}
-								{!! wp_get_attachment_image($image['ID'], 'medium', false, ['class' => 'size-full! object-contain']) !!}
-							</div>
+								{!! wp_get_attachment_image($logo['image']['ID'], 'medium', false, ['class' => 'size-full! object-contain']) !!}
+							</x-logo-link>
 							@endforeach
 						</div>
 						@endif
